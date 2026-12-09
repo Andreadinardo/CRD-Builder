@@ -63,6 +63,7 @@ component covers all four types, with the same label, help text and error text.
 - **Help text** (optional): persistent hint below the container
 - **Error text** (optional): message below the container, shown in the error state
 - **Character counter** (optional): count of characters against a limit, below the container
+- **Focus ring**: outline around the container while the field has focus
 
 ## Functional requirements
 
