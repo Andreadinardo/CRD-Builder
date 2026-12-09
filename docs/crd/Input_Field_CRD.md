@@ -1,7 +1,7 @@
 ---
 id: input-field
 name: Input Field
-version: 0.1.0
+version: 0.1.1
 format: 2
 lifecycle: requested
 tier: core
@@ -94,7 +94,7 @@ component covers all four types, with the same label, help text and error text.
 * S2: Hover: the pointer is over the container.
 * S3: Focus: the field has keyboard or pointer focus.
 * S4: Filled: the value is not empty.
-* S5: Error: the error text is shown and replaces the help text.
+* S5: Error: the error text is shown above the help text; the help text stays visible.
 * S6: Focus + error: the error styling stays visible while the field has focus.
 * S7: Success: shown only when a field leaves the error state, or when a value passes a check the consumer runs, such as a coupon code.
 * S8: Read-only: the value is visible but can't be edited.
@@ -175,6 +175,7 @@ component covers all four types, with the same label, help text and error text.
 * 2026-12-09: F7 closed: the number type has no steppers.
 * 2026-12-09: F12 closed: the resize handle works in both directions.
 * 2026-12-09: A5 closed: the counter starts announcing at 85% of the limit.
+* 2026-12-09: Error text sits above the help text instead of replacing it (S5): format hints stay visible while the user fixes the value.
 * 2026-12-09: Read-only and disabled are states, not variants: both are application states, and they exclude each other (S11).
 
 ---
