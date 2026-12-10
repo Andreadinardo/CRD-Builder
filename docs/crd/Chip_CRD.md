@@ -1,18 +1,18 @@
 ---
 id: chip
 name: Chip
-version: 0.1.0
+version: 0.1.1
 format: 2
-lifecycle: requested
+lifecycle: active
 tier: core
 composition: basic
 category: actions
 status:
-  requirements: complete
-  design_specs: not_started
+  requirements: in_progress
+  design_specs: in_progress
   implementation: not_started
   docs_guidance: in_progress
-figma:
+figma: https://www.figma.com/design/UYWkUISXBtXGrDt8KT5HBK/Test-CRD-builder--Chips-?node-id=34434-1299
 docs_site:
 related_crds:
   dependency: []
@@ -49,9 +49,10 @@ A compact, single-line control that lets people trigger a contextual action, fil
 * **Label**: the text
 * **Leading icon** (optional)
 * **Leading image** (optional): a plain image, such as a person's photo
-* **Selected icon** (optional): a check mark shown when a filter chip is selected
+* **Swatch** (optional): a colour dot, for colour values
+* **Count** (optional): how many more values are selected, such as "+1"
+* **Trailing icon** (optional): a dropdown icon on an unselected filter chip, a clear icon on a selected one
 * **Remove icon** (optional): removes an input chip
-* **Trailing dropdown icon** (optional): shows that a filter chip opens a menu
 
 ## Functional requirements
 
@@ -61,10 +62,10 @@ A compact, single-line control that lets people trigger a contextual action, fil
 * F4: Every chip has a label.
 * F5: A chip shows a leading icon OR a leading image, never both.
 * F6: Only input chips can have a leading image.
-* F7: Only filter chips can have a selected icon, and only while selected.
-* F8: On a selected filter chip, the selected icon replaces the leading icon.
-* F9: Only input chips can have a remove icon.
-* F10: Only filter chips can have a trailing dropdown icon.
+* F7: Only filter chips can have a count.
+* F8: Only filter chips can have a trailing icon.
+* F9: The trailing icon is a dropdown icon while the filter chip is unselected, and a clear icon while it is selected.
+* F10: Only input chips can have a remove icon.
 * F11: Every icon in the chip renders at the icon system's small size, at both chip sizes.
 * F12: The label stays on one line and truncates with an ellipsis at the container's maximum width.
 
@@ -72,22 +73,21 @@ A compact, single-line control that lets people trigger a contextual action, fil
 
 * S1: Default
 * S2: Hover
-* S3: Focus
-* S4: Pressed
+* S3: Focus-visible
+* S4: Active (pressed)
 * S5: Disabled
 * S6: Selected, on filter chips only
-* S7: Selected combines with hover, focus, pressed and disabled.
+* S7: Selected combines with hover, focus-visible, active and disabled.
 * S8: A disabled chip, including its remove icon, does not respond to pointer or keyboard input.
+* S9: On input chips, hover, focus-visible and active apply to the remove icon only; the container has no hover.
 
 ## Behaviour
 
-* B1: Activating a filter chip without a trailing dropdown icon toggles selected.
-* B2: Activating a filter chip with a trailing dropdown icon opens its menu and does not toggle selected.
-* B3: Activating an assist or suggestion chip triggers its action. Neither type has a selected state.
-* B4: Activating the remove icon, or pressing Backspace or Delete while it has focus, triggers the chip's remove action.
-* B5: On selection, the selected icon grows in and the container widens smoothly.
-* B6: On deselection, the selected icon shrinks out and the container narrows smoothly.
-* B7: Under reduced motion, selection and deselection jump straight to the end state.
+* B1: Activating a filter chip without a trailing icon toggles selected.
+* B2: Activating an unselected filter chip with a trailing icon opens its menu and does not toggle selected.
+* [open] B3: Activating the clear icon on a selected filter chip deselects it.
+* B4: Activating an assist or suggestion chip triggers its action. Neither type has a selected state.
+* B5: Activating the remove icon, or pressing Backspace or Delete while it has focus, triggers the chip's remove action.
 
 ## Content
 
@@ -97,11 +97,12 @@ A compact, single-line control that lets people trigger a contextual action, fil
 ## Accessibility
 
 * A1: Assist and suggestion chips expose `role="button"`.
-* A2: A filter chip without a trailing dropdown icon exposes `aria-pressed`, set to its selected state.
-* A3: A filter chip with a trailing dropdown icon sets `aria-haspopup` and `aria-expanded`, and no `aria-pressed`.
+* A2: A filter chip without a trailing icon exposes `aria-pressed`, set to its selected state.
+* A3: A filter chip with a trailing icon sets `aria-haspopup` and `aria-expanded`, and no `aria-pressed`.
 * A4: On an input chip, the container is not focusable. The remove icon is the chip's only focus stop and exposes `role="button"`.
-* A5: The leading icon, leading image, selected icon and trailing dropdown icon are hidden from assistive technology.
+* A5: The leading icon, leading image, swatch and dropdown icon are hidden from assistive technology.
 * A6: When the label truncates, the accessible name still carries the full label.
+* [open] A7: The count is part of the chip's accessible name.
 
 ## Integration
 
@@ -121,15 +122,19 @@ A compact, single-line control that lets people trigger a contextual action, fil
 * `role="checkbox"` on filter chips: a toggle button matches the chip's pressable shape.
 * Leading image as a design system Avatar: it would make the chip composite for one type.
 * Focus after removal owned by the chip: it depends on sibling chips, which an atom can't see.
+* A check mark as the selected cue: the heavier outline, bold label and clear icon already mark selection.
+* Container hover on input chips: it suggests the chip itself is clickable (A4).
 
 ## Open questions
 
 | Question | Owner | By | Status |
 |---|---|---|---|
 | Focus after an input chip is removed: next chip, else previous chip, else the associated input field. Write this into the Chip group CRD. | Chip group CRD | Before Chip group is designed | deferred: belongs to Chip group |
-| Which tier the chip's new tokens go in: a `chip` Component set or Semantic | Designer | Before the chip is designed in Figma | open |
+| Is the clear icon on a selected filter chip its own focus stop, or does activating the chip clear it? A chip that is a button can't contain another button (B3, A2, A3). | Designer | Before dev | open |
 
 ## Notes
+
+Tokens, text styles and icons come from the MDS and Ohmnicons libraries used by Core Components, not the starter-kit tokens.
 
 ---
 
@@ -139,12 +144,30 @@ A compact, single-line control that lets people trigger a contextual action, fil
 
 | Property | Type | Default | Options | Description |
 |---|---|---|---|---|
+| type | Variant | filter | filter, assist, suggestion, input | |
+| style | Variant | flat | flat, elevated | |
+| size | Variant | small | small, medium | |
+| state | Variant | default | default, hover, active, focus-visible, disabled | On input chips, describes the remove icon (S9) |
+| selected | Variant | false | false, true | Filter chips only |
+| label | Text | Label | | |
+| hasLeadingIcon | Boolean | true | | |
+| leadingIcon | Instance swap | DeliveryTruck | Ohmnicons | |
+| hasLeadingImage | Boolean | false | | Input chips only. The fill is a placeholder for the image |
+| hasSwatch | Boolean | false | | Swatch colour comes from the swatch's own variant |
+| hasCount | Boolean | false | | Filter chips only |
+| count | Text | +1 | | |
+| hasTrailingIcon | Boolean | true | | Filter chips only. Off means the chip toggles instead of opening a menu (B1) |
 
 ## Design decisions
 
 * 2026-12-10: All four Material 3 types in one component, because they share one anatomy. The designer chose this over a filter-only first scope.
 * 2026-12-10: Style and size axes, because chips sit on busy surfaces (elevated) and in dense layouts (small). The designer chose this over a single style and size.
-* 2026-12-10: Pressed state (S4) kept: it's the only feedback for a tap on touch screens, where there's no hover.
+* 2026-12-10: Active state (S4) kept: it's the only feedback for a tap on touch screens, where there's no hover.
+* 2026-12-10: State names follow the library's Button: active for pressed, focus-visible for focus.
+* 2026-12-10: A selected filter chip shows a heavier outline, a bold label and a clear icon, following the designer's concept. The selected icon and its motion are cut.
+* 2026-12-10: Swatch and count added as optional parts, from the concept: for colour filters and multi-value filters.
+* 2026-12-10: The elevated style keeps the border and adds a shadow. The designer chose this over a borderless elevated chip.
+* 2026-12-10: No new tokens: existing library tokens cover every part and state.
 
 ---
 
