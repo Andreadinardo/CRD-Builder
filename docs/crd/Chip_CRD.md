@@ -1,7 +1,7 @@
 ---
 id: chip
 name: Chip
-version: 0.1.2
+version: 0.1.3
 format: 2
 lifecycle: active
 tier: core
@@ -171,6 +171,7 @@ Tokens, text styles and icons come from the MDS and Ohmnicons libraries used by 
 * 2026-12-10: Chip heights match Button's small and medium sizes, and spacing uses the library's interaction tokens, so chips align with buttons and inputs.
 * 2026-12-10: Small chip text binds font variables directly, as Button small does, with no text style. The designer chose this over a new text style: no new styles without a wider type review.
 * 2026-12-10: Medium chips keep the small chip's horizontal padding rather than Button's: chips stay compact and don't read as buttons.
+* 2026-12-10: The active state (S4) keeps a white background; the border and label colour mark the press. The designer found a filled active background too heavy.
 
 ---
 
