@@ -1,7 +1,7 @@
 ---
 id: action-button
 name: Action Button
-version: 0.1.3
+version: 0.1.4
 format: 2
 lifecycle: active
 tier: core
@@ -121,7 +121,6 @@ no room for one.
 |---|---|---|---|
 | Which style and size combinations are excluded from the merged matrix, and why? Every style on both shapes at every size is a large set, and none of it is designed yet. | Designer | Before design starts | open |
 | The Amount Picker CRD has the picker draw its own focus ring for the step buttons. Once this component has a focus state, that statement is obsolete and needs retiring. | Amount Picker CRD | Before the merge is designed | open |
-| The icon's colour is a raw value in every variant of both sets, so it follows neither the theme nor the style. Which colour should it take, for each style and state? | Designer | Before design starts | open |
 | Mapping the quieter destructive style onto the existing one makes it filled at rest, which is a large change for a destructive action sitting in a list or a table row. Is a quiet destructive treatment needed after all? | Designer | Before design starts | open |
 | The two sets' descriptions contradict each other on whether the square-cornered set has a waiting state. Both need rewriting as the sets merge. | Designer | When the sets merge | open |
 
