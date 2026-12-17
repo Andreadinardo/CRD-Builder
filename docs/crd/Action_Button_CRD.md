@@ -1,7 +1,7 @@
 ---
 id: action-button
 name: Action Button
-version: 0.1.1
+version: 0.1.2
 format: 2
 lifecycle: active
 tier: core
@@ -35,7 +35,7 @@ no room for one.
 
 **In scope:**
 
-* Two shapes, seven styles and four sizes
+* Two shapes, six styles and four sizes
 
 **Out of scope:**
 
@@ -55,7 +55,7 @@ no room for one.
 ## Functional requirements
 
 * F1: An action button has exactly one shape: regular or pill.
-* F2: An action button has exactly one style: primary, secondary, tertiary, danger, outline, outline-inverted or inverted.
+* F2: An action button has exactly one style: primary, secondary, tertiary, danger, outline or outline-inverted.
 * F3: An action button has exactly one size: small, medium, large or extra-large.
 * F4: Every action button has an icon.
 * F5: An action button has no label.
@@ -108,6 +108,8 @@ no room for one.
 
 * Separate components for the two shapes: they share one anatomy part for part and differ only in corner radius, so two sets duplicated the same tokens and let their style and size vocabularies drift apart.
 * A surface axis separating a filled treatment from a bare one: the styles already carry that difference, so an axis would duplicate them.
+* A quiet counterpart for every style: the list would double, and every component after this one would inherit a vocabulary where half the entries are variations of the other half.
+* Tying the quiet treatment to the shape: corner radius and colour treatment are independent, and welding them would stop a pill from ever being emphatic.
 * A label: an action button with a label is a Button.
 * An unvalidated state: MMDS has no agreed meaning for it, so it was dropped rather than defined. Carried from the Button CRD.
 * Leaving focus to the consumer: a standalone action button would then have no focus indicator at all.
@@ -119,7 +121,7 @@ no room for one.
 |---|---|---|---|
 | Which style and size combinations are excluded from the merged matrix, and why? Every style on both shapes at every size is a large set, and none of it is designed yet. | Designer | Before design starts | open |
 | The Amount Picker CRD has the picker draw its own focus ring for the step buttons. Once this component has a focus state, that statement is obsolete and needs retiring. | Amount Picker CRD | Before the merge is designed | open |
-| The two sets use the same style names for different treatments. In one, the leading style is filled at rest; in the other it has no fill until hover. Merging needs the style vocabularies reconciled, not just combined. | Designer | Before design starts | open |
+| Mapping the quieter destructive style onto the existing one makes it filled at rest, which is a large change for a destructive action sitting in a list or a table row. Is a quiet destructive treatment needed after all? | Designer | Before design starts | open |
 | The two sets' descriptions contradict each other on whether the square-cornered set has a waiting state. Both need rewriting as the sets merge. | Designer | When the sets merge | open |
 
 ## Notes
@@ -137,6 +139,8 @@ only in the container's corner radius.
 ## Design decisions
 
 * 2026-12-17: The two sets become one component whose shapes differ only in corner radius, as the regular and pill shapes of the button already do. The designer gave this as the reason for merging them.
+* 2026-12-17: The quieter set's styles map onto the existing vocabulary rather than joining it: its leading style becomes tertiary, its inverted style becomes outline-inverted, and its destructive style becomes danger. The designer chose this over keeping a parallel quiet style for each colour, which would have left the list twice as long with half of it variations of the other half. The merged list is six styles, not seven.
+* 2026-12-17: Mapping has visual consequences the design has to absorb: the quiet leading style's hover becomes a pale wash instead of a solid fill, and the quiet inverted style gains its outline at rest.
 * 2026-12-17: The merged component has no axis for a filled or bare treatment. Both sets already vary that by style: the one with no fill at rest and a fill from hover onwards exists in each of them under a different style name.
 * 2026-12-17: The merged component keeps the name Action Button, so the statements in the Amount Picker CRD that name it stay correct.
 * 2026-12-17: A focus-visible state is added (S3, S9). Neither set had one, and the only consumer worked around it by drawing its own ring.
