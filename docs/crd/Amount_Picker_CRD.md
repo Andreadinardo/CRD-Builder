@@ -1,7 +1,7 @@
 ---
 id: amount-picker
 name: Amount Picker
-version: 0.1.1
+version: 0.1.2
 format: 2
 lifecycle: active
 tier: core
@@ -108,8 +108,8 @@ up or down or by typing it. Keeps the value inside the limits the consumer sets.
 * S2: Hover: the container border changes as in Input Field (S2), with the same fade (S15).
 * S3: Focus on the value: the container border changes as in Input Field (S3), with the same fade
   (S15). No focus ring outside the container.
-* S4: Focus on a step button: shown by the Action Button's focus state, fully visible inside the
-  container.
+* S4: Focus on a step button: a ring on that button's segment, drawn by the picker, fully visible
+  inside the container.
 * S5: Error: the error text shows above the help text; the container border takes the error
   colour. Focus + error as in Input Field (S6).
 * S6: Step button at its limit: the decrement button or increment button looks disabled and stays
@@ -160,6 +160,7 @@ up or down or by typing it. Keeps the value inside the limits the consumer sets.
   the Action Button size that matches the picker's size.
 * I2: Tinted pickers use Action Button style secondary; bare pickers use style tertiary.
 * I3: The remove button uses the same Action Button style as the decrement button it replaces.
+* I4: The picker draws the step buttons' focus ring itself, not Action Button's own focus state.
 
 **Children:** Action Button (no CRD yet); icons Minus, Plus and Trash.
 
@@ -225,7 +226,8 @@ saving, removal and focus after removal.
 | errorText | text | Error text | | Error states only (F18) |
 | hasLabel | boolean | true | | F14 |
 | hasHelpText | boolean | false | | Shows help text or the clamp message |
-| Decrement button, Increment button, Remove button | nested instance | | Action Button | Exposed to set state focus-visible (S4) |
+| hasDecrementFocus | boolean | false | | Figma-only — don't build: shows focus on the decrement or remove button (S4) |
+| hasIncrementFocus | boolean | false | | Figma-only — don't build: shows focus on the increment button (S4) |
 
 ## Design decisions
 
@@ -241,13 +243,13 @@ saving, removal and focus after removal.
 * 2026-12-17: Both button styles at every size (F16): current usage needs them. Secondary and tertiary (I2): secondary is already in the picker, and both stay quieter than the page's primary action.
 * 2026-12-17: Optional label, shown by default (F14): forms need it; in tiles and cart rows it repeats the product.
 * 2026-12-17: No success or loading state (F18, F19): saving and server feedback belong to the consumer.
-* 2026-12-17: Step buttons stay Action Buttons, with a focus state added to the Action Button set (S4): square, icon-only buttons already exist there.
+* 2026-12-17: Step buttons stay Action Buttons (I1): square, icon-only buttons already exist there.
 * 2026-12-17: Holding a step button repeats (B6): fast for large quantities; announcing only on release (A4) avoids a flood of announcements.
 * 2026-12-17: Hover and focus as in Input Field (S2, S3): pickers and fields match in forms.
 * 2026-12-17: Three tab stops plus spinbutton keys (A1, A2, B1, B2): serves both button users and arrow-key users.
 * 2026-12-17: No placeholder (F9): the value is never empty after it loses focus.
 * 2026-12-17: Fluid width with a minimum (F17): fits grids and cart columns without shifting as digits are added.
-* 2026-12-17: Focus-visible state added to Action Button, ring inside the button (S4): stays visible inside the container.
+* 2026-12-17: The picker draws the step buttons' focus ring, not Action Button (S4, I4): Action Button's own focus will be an outside ring, like Button's, which the container would clip.
 * 2026-12-17: Step buttons keep the container's outer corners and square their inner corners, with the focus ring above the border (S4): a fully rounded ring under the border doubled the edge and left a notch.
 * 2026-12-17: Step-button focus ring uses alias/color/interaction/primary/active/base, the value's focus border colour (S3, S4): focus looks the same on every part of the picker.
 * 2026-12-17: At a limit, tinted pickers use the Action Button disabled style and bare pickers grey only the icon (S6): designer's call, to keep the bare limit subtle.
@@ -288,8 +290,7 @@ product pages, product tiles, and form fields such as number of seats.
 
 ## Gotchas
 
-- Focus on a step button has no variant: set the nested Decrement or Increment button's state to
-  focus-visible (S4). The picker's focus state is for the value only (S3).
-- After that swap, check the decrement button still shows the Minus icon; it can fall back to Plus.
+- Focus on a step button has no variant: turn on hasDecrementFocus or hasIncrementFocus (S4). The
+  focus state is for the value only (S3).
 
 ---
