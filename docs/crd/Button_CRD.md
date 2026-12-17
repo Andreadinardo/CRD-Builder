@@ -1,7 +1,7 @@
 ---
 id: button
 name: Button
-version: 0.1.1
+version: 0.1.2
 format: 2
 lifecycle: built
 tier: core
@@ -122,7 +122,7 @@ The label names the action.
 |---|---|---|---|
 | The built set permits a leading and a trailing icon at once, which F5 forbids. Update the set. | Designer | Next Figma pass | open |
 | Does quaternary earn its place as a seventh style? Nothing written says what it is for. | Designer | Before design specs close | open |
-| Do the button's bindings resolve in every mode? The token audit could not read the mode axis. | Designer | Before ready for dev | open |
+| The new focus ring colour cannot be seen on an inverted surface, and the token collection has only one mode, so one colour serves both. The inverted styles need a focus colour of their own. | Designer | Before the inverted styles gain a focus state | open |
 | Should Action Button and Icon Button merge? Their anatomy is identical part for part. | Designer | When the icon buttons get their CRD | deferred: belongs to the icon buttons |
 | Which state names does MMDS use system-wide? This CRD uses the names in the button's Figma set; the Input Field CRD uses Rest, Focus and Error for the same ideas. | Designer | Before the next CRD is written | open |
 | MMDS has no token for a dark surface, so the inverted outline style has nothing to sit on. Proposed: `alias/color/container/inverse` in MM - Tokens, pointing at the existing dark core grey. | Designer | Before another component needs a dark surface | open |
@@ -144,6 +144,7 @@ The spinner has no CRD of its own.
 * 2026-12-17: All seven styles are kept for now; quaternary is queried rather than cut, because cutting a style breaks every consumer using it.
 * 2026-12-17: The inverted outline style's white border and label now bind the semantic token the primary style already uses, rather than a raw palette value, so a re-theme moves them together.
 * 2026-12-17: Disabled buttons bind the shared disabled background token. They previously carried a pattern fill, which no token can describe and no re-theme can follow.
+* 2026-12-17: The focus ring moves to the darker brand blue, because the previous colour fell below the contrast the accessibility rules require of a focus indicator on a light background. The change is a repoint of the shared focus token, so it reaches every focusable component, not only the button.
 * 2026-12-17: The documentation shows the inverted outline style on a dark panel, because it is white on transparent and cannot be seen on the library's own background. The panel is documentation, not part of the component.
 
 ---
