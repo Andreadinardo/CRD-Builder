@@ -1,7 +1,7 @@
 ---
 id: input-field
 name: Input Field
-version: 0.5.0
+version: 0.5.1
 format: 2
 lifecycle: active
 tier: core
@@ -99,7 +99,7 @@ component covers all four types, with the same label, help text and error text.
 
 * S1: Rest: empty, not focused.
 * S2: Hover: the pointer is over the container. The border turns to the hover colour, still 1px.
-* S3: Focus: the field has keyboard or pointer focus. The border turns to the active colour and 2px wide, whether or not the pointer is still over the field. No focus ring.
+* S3: Focus: the field has keyboard or pointer focus. The border turns to the focus colour and 2px wide, whether or not the pointer is still over the field. No focus ring.
 * S4: Filled: the value is not empty.
 * S5: Error: the error text is shown above the help text; the help text stays visible.
 * S6: Focus + error: the border stays in the error colour and becomes 2px wide.
@@ -228,6 +228,7 @@ component covers all four types, with the same label, help text and error text.
 * 2026-12-10: Border weights use tokens: border/interaction/base (1px) for every state without focus, border/interaction/active (2px) for every focus state (S3, S6, S9, S14).
 * 2026-12-10: Error, success and read-only show focus as a 2px border in their own colour (S6, S9, S14): the state colour stays visible while the user fixes or reads the value.
 * 2026-12-10: Hover and focus fade over 120ms ease-out (S15): smooths the jump from 1px to 2px without slowing keyboard users down. Validation colours stay instant so error and success don't lag behind the message. MDS has no motion tokens yet, so the values are fixed; Figma shows the fade with Smart animate interactions on the variants.
+* 2026-12-17: Focus border uses alias/color/focus instead of interaction/primary/active (S3): it's the system's semantic focus token.
 
 ---
 
