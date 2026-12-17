@@ -204,7 +204,7 @@ person, then apply. They never auto-apply and never invent one.
 | `doc_frames` | Context card · Component · Anatomy · Usage | Top-level frames on a component page, left to right. Each only where the component needs it. No modes or motion frame on the reference page |
 | `frame_names` | `{Component}`, `{Component} — anatomy`, `— usage` | |
 | `frame_heading` | `0N · {Name}` | e.g. `01 · Button`, `02 · Anatomy` |
-| `frame_spacing` | 600 | Horizontal gap between top-level frames, px |
+| `frame_spacing` | 160 | Horizontal gap between top-level frames, px |
 | `frame_fill` | `alias/color/container/primary` | Token for the doc frames' background |
 | `frame_radius` | `alias/radius/rounded` (16) | px, or a radius token |
 | `frame_spacing_tokens` | `core/scale/layout/xlarge` (gap) · `core/scale/layout/xxlarge` (padding) | Gap and padding tokens used inside doc frames |
