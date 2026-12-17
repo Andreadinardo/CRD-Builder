@@ -191,8 +191,8 @@ person, then apply. They never auto-apply and never invent one.
 
 | Key | Value | Notes |
 |---|---|---|
-| `page_layout` | kit | `kit` \| `team`. `team` = the conventions below describe the team's own layout, recorded at setup; `reference_page` is the source of truth |
-| `reference_page` | | The page whose layout every new component page copies. Under `kit`, the most recent page carrying the ready-for-dev symbol |
+| `page_layout` | team | `kit` \| `team`. `team` = the conventions below describe the team's own layout, recorded at setup; `reference_page` is the source of truth |
+| `reference_page` | `↳ Input`, the Input Field page | The page whose layout every new component page copies. Under `kit`, the most recent page carrying the ready-for-dev symbol |
 | `set_name` | `{category}/{name}` | Lowercase kebab-case |
 | `wip_set_name` | `{category}/wip/.{name}` | A leading dot keeps it out of library publishing |
 | `page_name` | `❖  {Name} - {symbols}` | |
@@ -201,18 +201,18 @@ person, then apply. They never auto-apply and never invent one.
 | `protected_pages` | Cover, Read me, Foundations, Icons, Doc utilities, ❖ Your first component | Pages skills never touch, e.g. foundations or utilities |
 | `canvas_background` | `#F4F4F4` (`neutral/100`) | Page background colour, if standardised |
 | `context_card` | Context card, on the Doc utilities page. Header links to the CRD only: no tracker | A frame at the top of each component page carrying its metadata |
-| `doc_frames` | Component · Anatomy · Usage · Modes · Motion | Top-level frames on a component page, left to right. Each only where the component needs it |
-| `frame_names` | `{Component}`, `{Component} — anatomy`, `— usage`, `— modes`, `{Component} — {Movement}` per motion frame | |
+| `doc_frames` | Context card · Component · Anatomy · Usage | Top-level frames on a component page, left to right. Each only where the component needs it. No modes or motion frame on the reference page |
+| `frame_names` | `{Component}`, `{Component} — anatomy`, `— usage` | |
 | `frame_heading` | `0N · {Name}` | e.g. `01 · Button`, `02 · Anatomy` |
-| `frame_spacing` | 160 | Horizontal gap between top-level frames, px |
-| `frame_fill` | `background/structure/base/neutral/default` | Token for the doc frames' background |
-| `frame_radius` | 16 | px, or a radius token |
-| `frame_spacing_tokens` | `spacing/3xl` (gap) · `spacing/4xl` (padding) | Gap and padding tokens used inside doc frames |
+| `frame_spacing` | 600 | Horizontal gap between top-level frames, px |
+| `frame_fill` | `alias/color/container/primary` | Token for the doc frames' background |
+| `frame_radius` | `alias/radius/rounded` (16) | px, or a radius token |
+| `frame_spacing_tokens` | `core/scale/layout/xlarge` (gap) · `core/scale/layout/xxlarge` (padding) | Gap and padding tokens used inside doc frames |
 | `specimen_tile_outset` | 40 | px a backdrop tile extends beyond each variant |
 | `specimen_tile_gap` | 48 | Minimum px between backdrop tiles |
 | `responsive_widths` | 560 · 440 · 320 | Specimen widths for desktop · tablet · mobile in the modes frame |
 | `status_symbols_page` | — | A page in the library that explains the symbols below |
-| `doc_utilities` | Section header, Doc row, Doc note, Doc subhead, Component label, Anatomy pin, Axis label, Changelog entry, on the Doc utilities page | Components the documentation frames are built from (section header, doc row, anatomy pin…), or `—` to build them locally |
+| `doc_utilities` | `Doc / Section header`, `Doc / Doc note`, `Doc / Doc row`, `Doc / Doc subhead`, `Doc / Component label`, `Doc / Axis label`, `Doc / Anatomy pin`, `Doc / Changelog entry`, `Doc / Context card`, on the Doc utilities page | Components the documentation frames are built from (section header, doc row, anatomy pin…), or `—` to build them locally |
 | `assets_page` | — | The page holding asset artboards (logos, app icons) |
 | `app_icon_name` | — | Naming pattern for app or logo icons, e.g. `icons/app-{name}` |
 | `section_header_component` | — | Component used for artboard headers on asset pages |
