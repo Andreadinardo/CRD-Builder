@@ -203,6 +203,7 @@ saving, removal and focus after removal.
 
 | Question | Owner | By | Status |
 |---|---|---|---|
+| Which minimum width token sets the picker's minimum (F17)? Variants are a fixed 200 until one exists. | Designer | Before design specs complete | Open |
 
 ## Notes
 
@@ -224,7 +225,7 @@ saving, removal and focus after removal.
 | errorText | text | Error text | | Error states only (F18) |
 | hasLabel | boolean | true | | F14 |
 | hasHelpText | boolean | false | | Shows help text or the clamp message |
-| Decrement button, Increment button | nested instance | | Action Button | Exposed to set state focus-visible (S4) |
+| Decrement button, Increment button, Remove button | nested instance | | Action Button | Exposed to set state focus-visible (S4) |
 
 ## Design decisions
 
@@ -248,6 +249,7 @@ saving, removal and focus after removal.
 * 2026-12-17: Fluid width with a minimum (F17): fits grids and cart columns without shifting as digits are added.
 * 2026-12-17: Focus-visible state added to Action Button, ring inside the button (S4): stays visible inside the container.
 * 2026-12-17: Step buttons keep the container's outer corners and square their inner corners, with the focus ring above the border (S4): a fully rounded ring under the border doubled the edge and left a notch.
+* 2026-12-17: Step-button focus ring uses alias/color/interaction/primary/active/base, the value's focus border colour (S3, S4): focus looks the same on every part of the picker.
 * 2026-12-17: At a limit, tinted pickers use the Action Button disabled style and bare pickers grey only the icon (S6): designer's call, to keep the bare limit subtle.
 
 ---
