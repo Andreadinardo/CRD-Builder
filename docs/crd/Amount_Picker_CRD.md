@@ -1,7 +1,7 @@
 ---
 id: amount-picker
 name: Amount Picker
-version: 0.1.0
+version: 0.1.1
 format: 2
 lifecycle: active
 tier: core
@@ -9,10 +9,10 @@ composition: composite
 category: forms
 status:
   requirements: in_progress
-  design_specs: not_started
+  design_specs: in_progress
   implementation: not_started
   docs_guidance: in_progress
-figma: https://www.figma.com/design/YLlx175NNUUH1fOS4XrcBi/Amount-Picker?node-id=33714-22357
+figma: https://www.figma.com/design/YLlx175NNUUH1fOS4XrcBi/Amount-Picker?node-id=34672-2056
 docs_site:
 related_crds:
   dependency: []
@@ -87,7 +87,7 @@ up or down or by typing it. Keeps the value inside the limits the consumer sets.
   the value.
 * F14: The label can be hidden. With the label hidden, the picker needs the item name from the
   consumer for its accessible names.
-* F15: Size has three options, sm, md and lg, matching Action Button sizes small, medium and large.
+* F15: Size has three options, small, medium and large, matching the Action Button sizes.
 * F16: Button style has two options at every size: tinted and bare.
 * F17: Width is fluid: the picker fills its container, down to a minimum width that fits the
   longest value the max allows.
@@ -113,7 +113,7 @@ up or down or by typing it. Keeps the value inside the limits the consumer sets.
 * S5: Error: the error text shows above the help text; the container border takes the error
   colour. Focus + error as in Input Field (S6).
 * S6: Step button at its limit: the decrement button or increment button looks disabled and stays
-  focusable.
+  focusable. Tinted pickers use the Action Button disabled style; bare pickers grey the icon only.
 * S7: Read-only: the value is visible but can't be changed.
 * S8: Disabled: the whole picker can't be focused or changed.
 * S9: Read-only and disabled exclude each other.
@@ -203,7 +203,6 @@ saving, removal and focus after removal.
 
 | Question | Owner | By | Status |
 |---|---|---|---|
-| The Action Button set has no focus state yet; it needs one before the picker's design (S4). | Designer | Before design starts | Open |
 
 ## Notes
 
@@ -215,6 +214,17 @@ saving, removal and focus after removal.
 
 | Property | Type | Default | Options | Description |
 |---|---|---|---|---|
+| size | variant | medium | medium, small, large | F15 |
+| style | variant | tinted | tinted, bare | I2 |
+| state | variant | default | default, hover, focus, error, error-focus, readonly, disabled | S1–S8 |
+| limit | variant | none | none, min, max, min-remove | Figma-only — don't build: code derives it from the value, the limits and remove mode (F10, F12, S6). State default only |
+| label | text | Label | | F14 |
+| value | text | 1 | | |
+| helpText | text | Help text | | Also carries the clamp message (C4, C5) |
+| errorText | text | Error text | | Error states only (F18) |
+| hasLabel | boolean | true | | F14 |
+| hasHelpText | boolean | false | | Shows help text or the clamp message |
+| Decrement button, Increment button | nested instance | | Action Button | Exposed to set state focus-visible (S4) |
 
 ## Design decisions
 
@@ -226,7 +236,7 @@ saving, removal and focus after removal.
 * 2026-12-17: Empty returns to the last valid value (F8): undoes an accidental clear; removal has its own action.
 * 2026-12-17: Step buttons disabled at their limits but focusable (F10, A3): shows the limit without losing keyboard focus.
 * 2026-12-17: Optional remove mode with the Trash icon in the same style (F11–F13, I3): quick removal in carts.
-* 2026-12-17: lg size added (F15): current usage needs it.
+* 2026-12-17: Large size added (F15): current usage needs it.
 * 2026-12-17: Both button styles at every size (F16): current usage needs them. Secondary and tertiary (I2): secondary is already in the picker, and both stay quieter than the page's primary action.
 * 2026-12-17: Optional label, shown by default (F14): forms need it; in tiles and cart rows it repeats the product.
 * 2026-12-17: No success or loading state (F18, F19): saving and server feedback belong to the consumer.
@@ -236,6 +246,8 @@ saving, removal and focus after removal.
 * 2026-12-17: Three tab stops plus spinbutton keys (A1, A2, B1, B2): serves both button users and arrow-key users.
 * 2026-12-17: No placeholder (F9): the value is never empty after it loses focus.
 * 2026-12-17: Fluid width with a minimum (F17): fits grids and cart columns without shifting as digits are added.
+* 2026-12-17: Focus-visible state added to Action Button, ring inside the button (S4): stays visible inside the container.
+* 2026-12-17: At a limit, tinted pickers use the Action Button disabled style and bare pickers grey only the icon (S6): designer's call, to keep the bare limit subtle.
 
 ---
 
@@ -262,7 +274,7 @@ product pages, product tiles, and form fields such as number of seats.
 **Patterns:**
 
 - Cart rows: remove mode on, label hidden.
-- Product tiles: sm size, label hidden.
+- Product tiles: small size, label hidden.
 - With the label hidden, pass the item name, or screen readers hear the same name on every row (F14).
 - Show saving progress and failures in the cart row, not in the picker.
 - In full-width forms, don't stretch the picker.
