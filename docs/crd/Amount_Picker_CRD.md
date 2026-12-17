@@ -247,6 +247,7 @@ saving, removal and focus after removal.
 * 2026-12-17: No placeholder (F9): the value is never empty after it loses focus.
 * 2026-12-17: Fluid width with a minimum (F17): fits grids and cart columns without shifting as digits are added.
 * 2026-12-17: Focus-visible state added to Action Button, ring inside the button (S4): stays visible inside the container.
+* 2026-12-17: Step buttons keep the container's outer corners and square their inner corners, with the focus ring above the border (S4): a fully rounded ring under the border doubled the edge and left a notch.
 * 2026-12-17: At a limit, tinted pickers use the Action Button disabled style and bare pickers grey only the icon (S6): designer's call, to keep the bare limit subtle.
 
 ---
