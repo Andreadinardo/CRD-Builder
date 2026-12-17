@@ -1,7 +1,7 @@
 ---
 id: amount-picker
 name: Amount Picker
-version: 0.1.3
+version: 0.1.4
 format: 2
 lifecycle: active
 tier: core
@@ -220,7 +220,7 @@ saving, removal and focus after removal.
 | size | variant | medium | medium, small, large | F15 |
 | style | variant | tinted | tinted, bare | I2 |
 | state | variant | default | default, hover, focus, error, error-focus, readonly, disabled | S1–S8 |
-| limit | variant | none | none, min, max, min-remove | Figma-only — don't build: code derives it from the value, the limits and remove mode (F10, F12, S6). State default only |
+| limit | variant | none | none, min, max, min-remove | Figma-only — don't build: code derives it from the value, the limits and remove mode (F10, F12, S6). State default only: read-only and disabled use none, and value focus or error at a limit aren't shown |
 | label | text | Label | | F14 |
 | value | text | 1 | | |
 | helpText | text | Help text | | Also carries the clamp message (C4, C5) |
@@ -253,7 +253,7 @@ saving, removal and focus after removal.
 * 2026-12-17: Fluid width with a minimum (F17): fits grids and cart columns without shifting as digits are added.
 * 2026-12-17: The picker draws the step buttons' focus ring, not Action Button (S4, I4): Action Button's own focus will be an outside ring, like Button's, which the container would clip.
 * 2026-12-17: Step buttons keep the container's outer corners and square their inner corners, with the focus ring above the border (S4): a fully rounded ring under the border doubled the edge and left a notch.
-* 2026-12-17: Focus rings use alias/color/interaction/primary/active/base, Input Field's focus border colour (S3, S4): focus looks the same in fields and pickers.
+* 2026-12-17: Focus rings use alias/color/interaction/primary/active/base, Input Field's focus border colour, at the width of alias/border/interaction/active (S3, S4): focus looks the same in fields and pickers.
 * 2026-12-17: At a limit, tinted pickers use the Action Button disabled style and bare pickers grey only the icon (S6): designer's call, to keep the bare limit subtle.
 
 ---
@@ -293,6 +293,6 @@ product pages, product tiles, and form fields such as number of seats.
 ## Gotchas
 
 - Focus on a step button has no variant: turn on hasDecrementFocus or hasIncrementFocus (S4). The
-  focus state is for the value only (S3).
+  focus state is for the value only (S3). Show one focus ring at a time.
 
 ---
