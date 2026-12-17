@@ -285,4 +285,8 @@ product pages, product tiles, and form fields such as number of seats.
 
 ## Gotchas
 
+- Focus on a step button has no variant: set the nested Decrement or Increment button's state to
+  focus-visible (S4). The picker's focus state is for the value only (S3).
+- After that swap, check the decrement button still shows the Minus icon; it can fall back to Plus.
+
 ---
