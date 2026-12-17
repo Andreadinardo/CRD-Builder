@@ -1,7 +1,7 @@
 ---
 id: button
 name: Button
-version: 0.1.3
+version: 0.1.4
 format: 2
 lifecycle: built
 tier: core
@@ -145,6 +145,8 @@ The spinner has no CRD of its own.
 * 2026-12-17: The inverted outline style's white border and label now bind the semantic token the primary style already uses, rather than a raw palette value, so a re-theme moves them together.
 * 2026-12-17: Disabled buttons bind the shared disabled background token. They previously carried a pattern fill, which no token can describe and no re-theme can follow.
 * 2026-12-17: The focus ring moves to the darker brand blue, because the previous colour fell below the contrast the accessibility rules require of a focus indicator on a light background. The change is a repoint of the shared focus token, so it reaches every focusable component, not only the button.
+* 2026-12-17: Every focus ring's corner radius is bound to a token and follows its own shape, rounded on the regular shape and circular on the pill. Before this the regular rings disagreed with each other and the pill rings carried a raw value.
+* 2026-12-17: The regular focus ring's radius is the button's own radius plus the ring's offset. Figma cannot bind a sum, so the value is held in a token and has to be changed by hand if either part moves. The designer kept the existing button-scoped token rather than a general one, because no other component's focus is drawn this way.
 * 2026-12-17: The inverted styles get a focus colour of their own, the lighter blue the focus ring used before this change. One colour cannot serve both surfaces, because the token collection has a single mode. The designer approved the new token.
 * 2026-12-17: The documentation shows the inverted outline style on a dark panel, because it is white on transparent and cannot be seen on the library's own background. The panel is documentation, not part of the component.
 
