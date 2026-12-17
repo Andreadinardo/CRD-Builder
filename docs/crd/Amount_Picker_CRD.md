@@ -1,7 +1,7 @@
 ---
 id: amount-picker
 name: Amount Picker
-version: 0.1.4
+version: 0.1.5
 format: 2
 lifecycle: active
 tier: core
@@ -253,7 +253,7 @@ saving, removal and focus after removal.
 * 2026-12-17: Fluid width with a minimum (F17): fits grids and cart columns without shifting as digits are added.
 * 2026-12-17: The picker draws the step buttons' focus ring, not Action Button (S4, I4): Action Button's own focus will be an outside ring, like Button's, which the container would clip.
 * 2026-12-17: Step buttons keep the container's outer corners and square their inner corners, with the focus ring above the border (S4): a fully rounded ring under the border doubled the edge and left a notch.
-* 2026-12-17: Focus rings use alias/color/interaction/primary/active/base, Input Field's focus border colour, at the width of alias/border/interaction/active (S3, S4): focus looks the same in fields and pickers.
+* 2026-12-17: Focus rings use alias/color/focus at the width of alias/border/interaction/active (S3, S4): it's the system's semantic focus token.
 * 2026-12-17: At a limit, tinted pickers use the Action Button disabled style and bare pickers grey only the icon (S6): designer's call, to keep the bare limit subtle.
 
 ---
