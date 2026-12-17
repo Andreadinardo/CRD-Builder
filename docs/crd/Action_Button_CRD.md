@@ -117,7 +117,7 @@ no room for one.
 
 | Question | Owner | By | Status |
 |---|---|---|---|
-| Which style and size combinations are excluded from the merged matrix, and why? Every style on both surfaces at every size is a large set, and none of it is designed yet. | Designer | Before design starts | open |
+| Which style and size combinations are excluded from the merged matrix, and why? Every style on both shapes at every size is a large set, and none of it is designed yet. | Designer | Before design starts | open |
 | The Amount Picker CRD has the picker draw its own focus ring for the step buttons. Once this component has a focus state, that statement is obsolete and needs retiring. | Amount Picker CRD | Before the merge is designed | open |
 | The two sets use the same style names for different treatments. In one, the leading style is filled at rest; in the other it has no fill until hover. Merging needs the style vocabularies reconciled, not just combined. | Designer | Before design starts | open |
 | The two sets' descriptions contradict each other on whether the square-cornered set has a waiting state. Both need rewriting as the sets merge. | Designer | When the sets merge | open |
@@ -140,7 +140,7 @@ only in the container's corner radius.
 * 2026-12-17: The merged component has no axis for a filled or bare treatment. Both sets already vary that by style: the one with no fill at rest and a fill from hover onwards exists in each of them under a different style name.
 * 2026-12-17: The merged component keeps the name Action Button, so the statements in the Amount Picker CRD that name it stay correct.
 * 2026-12-17: A focus-visible state is added (S3, S9). Neither set had one, and the only consumer worked around it by drawing its own ring.
-* 2026-12-17: Every style and size is available on both surfaces unless excluded with a reason, rather than each surface keeping whichever vocabulary it happens to have today.
+* 2026-12-17: Every style and size is available on both shapes unless excluded with a reason, rather than each shape keeping whichever vocabulary it happens to have today.
 * 2026-12-17: The loading part is called the spinner across the button family, matching the component it instances and the Button CRD.
 
 ---
