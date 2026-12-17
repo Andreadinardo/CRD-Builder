@@ -1,0 +1,185 @@
+---
+id: button
+name: Button
+version: 0.1.0
+format: 2
+lifecycle: built
+tier: core
+composition: composite
+category: actions
+status:
+  requirements: in_progress
+  design_specs: not_started
+  implementation: not_started
+  docs_guidance: in_progress
+figma: https://www.figma.com/design/qVJqgeYBPUG9eGDASGeV7D/Core-Components?node-id=34013-746
+docs_site:
+related_crds:
+  dependency: []
+  precedent: [input-field]
+last_updated: 2026-12-17
+---
+
+# CRD: Button
+
+---
+
+# 1 · Requirements
+
+## Purpose
+
+Lets someone trigger an action in place: submitting, confirming, cancelling or starting a flow.
+The label names the action.
+
+## Scope
+
+**In scope:**
+
+* Seven styles, two shapes and three sizes
+
+**Out of scope:**
+
+* Moving to another location: Link
+* An icon-only action on a filled square surface: Action Button
+* An icon-only utility action with a circular hover surface: Icon Button
+* Switching a setting on or off: Toggle
+* Choosing one of several exclusive options: SegmentedControl
+* Showing status or a count: Tag
+* Laying out several buttons together, and the focus order between them: no component owns this yet
+
+## Anatomy
+
+* **Container**: the surface holding every other part
+* **Label**: the text
+* **Leading icon** (optional): before the label
+* **Trailing icon** (optional): after the label
+* **Focus ring**: the indicator drawn outside the container
+* **Spinner**: the moving indicator
+
+## Functional requirements
+
+* F1: A button has exactly one style: primary, secondary, tertiary, quaternary, danger, outline or outline-inverted.
+* F2: A button has exactly one shape: regular or pill.
+* F3: A button has exactly one size: small, medium or large.
+* F4: Every button has a label.
+* F5: A button has a leading icon OR a trailing icon, never both.
+* F6: The label stays on one line and truncates with an ellipsis when the container is narrower than the label needs.
+* F7: The container hugs its label and icon unless the consumer constrains its width.
+
+## States
+
+* S1: Default
+* S2: Hover
+* S3: Focus-visible
+* S4: Active (pressed)
+* S5: Disabled
+* S6: Waiting
+* S7: A button is in exactly one state at a time.
+* S8: A disabled button does not respond to pointer or keyboard input.
+* S9: The focus ring is shown in the focus-visible state only.
+* S10: The spinner is shown in the waiting state only.
+
+## Behaviour
+
+* B1: Activating a button triggers its action.
+* B2: A button in the waiting state ignores pointer and keyboard activation.
+* B3: A button keeps focus when it enters the waiting state.
+* B4: The container keeps its width when it enters the waiting state.
+* B5: The spinner replaces the label and the icon while the button is waiting.
+
+## Content
+
+## Accessibility
+
+* A1: A button in the waiting state exposes itself as busy.
+* A2: A button's accessible name does not change while it is waiting.
+* A3: When the label truncates, the accessible name carries the full label.
+* A4: The spinner and the focus ring are hidden from assistive technology.
+* [open] A5: The leading and trailing icons are decorative and hidden from assistive technology.
+
+## Integration
+
+**Composition rules:**
+
+* I1: The spinner is the design system's spinner component, not a local copy.
+
+**Children:** the spinner; icons from Ohmnicons.
+
+**Used in:** not yet enumerated.
+
+## Ruled out
+
+* A leading and a trailing icon at once: a button carries one icon, by the designer's rule.
+* An unvalidated state: MMDS has no agreed meaning for it, so it was dropped rather than defined.
+* Waiting as a kind of disabled: focus would be lost from under the user at the moment the action starts.
+* Announcing the waiting state through a live region: the button reports itself busy instead, so the user is not interrupted mid-action.
+* Wrapping labels: a wrapped label breaks the uniform height of buttons in a row and reads badly in the pill shape.
+* Collapsing the shape axis to one shape: the pill carries a distinct job (section 4).
+
+## Open questions
+
+| Question | Owner | By | Status |
+|---|---|---|---|
+| The built set permits a leading and a trailing icon at once, which F5 forbids. Update the set. | Designer | Next Figma pass | open |
+| Does quaternary earn its place as a seventh style? Nothing written says what it is for. | Designer | Before design specs close | open |
+| Do the button's bindings resolve in every mode? The token audit could not read the mode axis. | Designer | Before ready for dev | open |
+| Should Action Button and Icon Button merge? Their anatomy is identical part for part. | Designer | When the icon buttons get their CRD | deferred: belongs to the icon buttons |
+| Which state names does MMDS use system-wide? This CRD uses the names in the button's Figma set; the Input Field CRD uses Rest, Focus and Error for the same ideas. | Designer | Before the next CRD is written | open |
+
+## Notes
+
+The spinner has no CRD of its own.
+
+---
+
+# 2 · Design specifications
+
+## Properties in Figma
+
+## Design decisions
+
+* 2026-12-17: The contract describes the button as it ships, and the built component is updated wherever it diverges from the contract. The designer chose this over specifying a target button and treating what ships as a gap.
+* 2026-12-17: Both shapes are kept and the pill's job is written into section 4, so the choice between them stops being taste.
+* 2026-12-17: All seven styles are kept for now; quaternary is queried rather than cut, because cutting a style breaks every consumer using it.
+
+---
+
+# 3 · Implementation
+
+## Implementation decisions
+
+## Dev notes & deviations
+
+---
+
+# 4 · Documentation guidance
+
+## Usage
+
+**When to use:**
+
+* The main action in a page, a dialog or a form
+* Confirming, cancelling or submitting
+* Starting a flow in place
+
+**When not to use:**
+
+* For navigation. A link styled as a button still has to behave like a link: use Link.
+* For an icon-only action. Action Button sits on a filled square; Icon Button is a bare utility icon with a circular hover.
+
+**Patterns:**
+
+* Use the pill shape where breaking from the regular button shape earns the action extra prominence.
+* Use the pill shape for several options offered together, such as suggested replies in an AI chat. Pills read lighter, so a row of them sits together more comfortably than a row of regular buttons.
+* Use the regular shape everywhere else.
+
+**Content:**
+
+* Start the label with a verb and say what happens.
+* Keep the label short enough not to truncate (F6).
+
+## Gotchas
+
+* The label and icon controls sit on a nested instance inside the button, not on its own properties panel.
+
+---

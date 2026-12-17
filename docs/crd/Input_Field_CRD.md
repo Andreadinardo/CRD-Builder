@@ -16,7 +16,7 @@ figma: https://www.figma.com/design/K3IE5pDCRkasZLKVXMhSp8/Inputs-re-vamp?node-i
 docs_site:
 related_crds:
   dependency: []
-  precedent: [amount-picker]
+  precedent: [amount-picker, button]
 last_updated: 2026-12-17
 ---
 
