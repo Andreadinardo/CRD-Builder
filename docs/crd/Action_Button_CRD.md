@@ -1,7 +1,7 @@
 ---
 id: action-button
 name: Action Button
-version: 0.1.0
+version: 0.1.1
 format: 2
 lifecycle: active
 tier: core
@@ -35,7 +35,7 @@ no room for one.
 
 **In scope:**
 
-* Two surfaces, seven styles and four sizes
+* Two shapes, seven styles and four sizes
 
 **Out of scope:**
 
@@ -54,7 +54,7 @@ no room for one.
 
 ## Functional requirements
 
-* F1: An action button has exactly one surface: filled or bare.
+* F1: An action button has exactly one shape: regular or pill.
 * F2: An action button has exactly one style: primary, secondary, tertiary, danger, outline, outline-inverted or inverted.
 * F3: An action button has exactly one size: small, medium, large or extra-large.
 * F4: Every action button has an icon.
@@ -74,7 +74,7 @@ no room for one.
 * S8: A disabled action button does not respond to pointer or keyboard input.
 * S9: The focus ring is shown in the focus-visible state only.
 * S10: The spinner is shown in the waiting state only.
-* S11: On the filled surface the container is visible in every state. On the bare surface it is visible in the hover, active and focus-visible states only.
+* S11: Whether the container is filled at rest, or only from hover onwards, follows the style and not the shape.
 
 ## Behaviour
 
@@ -106,7 +106,8 @@ no room for one.
 
 ## Ruled out
 
-* Separate components for the two surfaces: they share one anatomy part for part, so two sets duplicated the same tokens and let their style and size vocabularies drift apart.
+* Separate components for the two shapes: they share one anatomy part for part and differ only in corner radius, so two sets duplicated the same tokens and let their style and size vocabularies drift apart.
+* A surface axis separating a filled treatment from a bare one: the styles already carry that difference, so an axis would duplicate them.
 * A label: an action button with a label is a Button.
 * An unvalidated state: MMDS has no agreed meaning for it, so it was dropped rather than defined. Carried from the Button CRD.
 * Leaving focus to the consumer: a standalone action button would then have no focus indicator at all.
@@ -118,12 +119,14 @@ no room for one.
 |---|---|---|---|
 | Which style and size combinations are excluded from the merged matrix, and why? Every style on both surfaces at every size is a large set, and none of it is designed yet. | Designer | Before design starts | open |
 | The Amount Picker CRD has the picker draw its own focus ring for the step buttons. Once this component has a focus state, that statement is obsolete and needs retiring. | Amount Picker CRD | Before the merge is designed | open |
-| The two sets' descriptions contradict each other on whether the filled surface has a waiting state. Both need rewriting as the sets merge. | Designer | When the sets merge | open |
+| The two sets use the same style names for different treatments. In one, the leading style is filled at rest; in the other it has no fill until hover. Merging needs the style vocabularies reconciled, not just combined. | Designer | Before design starts | open |
+| The two sets' descriptions contradict each other on whether the square-cornered set has a waiting state. Both need rewriting as the sets merge. | Designer | When the sets merge | open |
 
 ## Notes
 
 The merge is a proposal. Today the component ships as two sets with different style and size
-vocabularies, and this contract describes what they become.
+vocabularies, and this contract describes what they become. The two sets differ structurally
+only in the container's corner radius.
 
 ---
 
@@ -133,7 +136,8 @@ vocabularies, and this contract describes what they become.
 
 ## Design decisions
 
-* 2026-12-17: The two surfaces become one component rather than two. The designer chose this over a CRD per set; the reason is not yet recorded.
+* 2026-12-17: The two sets become one component whose shapes differ only in corner radius, as the regular and pill shapes of the button already do. The designer gave this as the reason for merging them.
+* 2026-12-17: The merged component has no axis for a filled or bare treatment. Both sets already vary that by style: the one with no fill at rest and a fill from hover onwards exists in each of them under a different style name.
 * 2026-12-17: The merged component keeps the name Action Button, so the statements in the Amount Picker CRD that name it stay correct.
 * 2026-12-17: A focus-visible state is added (S3, S9). Neither set had one, and the only consumer worked around it by drawing its own ring.
 * 2026-12-17: Every style and size is available on both surfaces unless excluded with a reason, rather than each surface keeping whichever vocabulary it happens to have today.
@@ -165,8 +169,8 @@ vocabularies, and this contract describes what they become.
 
 **Patterns:**
 
-* Use the filled surface where the action has to be found without hunting for it.
-* Use the bare surface where the icon sits among content and a permanent surface would be noise.
+* Use the regular shape alongside other square-cornered controls, and the pill shape where the action sits on its own or among rounded content.
+* Pick the style, not the shape, to decide how much the action should stand out.
 
 **Content:**
 
