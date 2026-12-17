@@ -15,16 +15,26 @@ Rules for **changing or adding tokens** (tiers, naming, who decides) live in con
 
 # Part 1 · Your system
 
+> **Everything in Part 1 below § Files still describes the kit's starter Figma file, not Prism.**
+> The token tiers, mode axes, text styles, spacing scale, effect styles and icon rules below have
+> not been checked against the files in § Files. Don't cite them as Prism facts, and don't bind a
+> component to a token named here without finding it in the real token files first. Rewriting
+> this part against Prism is outstanding work.
+
 ## Files
 
-One file does every job: your duplicate of the starter file, config § Figma →
-`component_library`.
+Four files, all read-only to this kit unless stated.
 
-| Role | Holds |
-|---|---|
-| primitives | The Primitives collection: raw values, brand ones included |
-| semantic | The Semantic collection: what components bind |
-| component library | The Component collection, the components, icons and doc utilities |
+| Role | File | Key |
+|---|---|---|
+| component library | Core Components | `qVJqgeYBPUG9eGDASGeV7D` |
+| icons | Ohmnicons | `Kpx6DYKKlJkrUsMYZfq51j` |
+| tokens, MM layer | MM — Tokens | `JyLb528MGZVnMxvKdj0Guk` |
+| tokens, MDS layer | MDS — Tokens | `CT41nh52bJY4AHGLrjpJuh` |
+
+- **New tokens go into MM — Tokens.** Nothing new is added to MDS — Tokens.
+- **MDS — Tokens may be changed**, but a change there reaches every consumer of the MDS layer.
+- These four files are the reference for every new component.
 
 ## Token tiers
 
