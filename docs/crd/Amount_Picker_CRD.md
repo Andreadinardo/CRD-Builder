@@ -3,7 +3,7 @@ id: amount-picker
 name: Amount Picker
 version: 0.1.0
 format: 2
-lifecycle: requested
+lifecycle: active
 tier: core
 composition: composite
 category: forms
