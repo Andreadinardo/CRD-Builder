@@ -15,11 +15,11 @@ Rules for **changing or adding tokens** (tiers, naming, who decides) live in con
 
 # Part 1 · Your system
 
-> **Everything in Part 1 below § Files still describes the kit's starter Figma file, not Prism.**
+> **Everything in Part 1 below § Files still describes the kit's starter Figma file, not MMDS.**
 > The token tiers, mode axes, text styles, spacing scale, effect styles and icon rules below have
-> not been checked against the files in § Files. Don't cite them as Prism facts, and don't bind a
+> not been checked against the files in § Files. Don't cite them as MMDS facts, and don't bind a
 > component to a token named here without finding it in the real token files first. Rewriting
-> this part against Prism is outstanding work.
+> this part against MMDS is outstanding work.
 
 ## Files
 

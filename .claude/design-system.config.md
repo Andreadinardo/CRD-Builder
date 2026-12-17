@@ -17,7 +17,7 @@ column; leave the Key column alone**, because the skills look values up by key.
 
 | Key | Value | Notes |
 |---|---|---|
-| `name` | Prism | The design system's name, used in prose: "the {name} library" |
+| `name` | MMDS | The design system's name, used in prose: "the {name} library" |
 | `org` | METRO Markets | The organisation that owns it |
 | `skill_prefix` | ds | Skills are named `{prefix}-crd-write` etc. |
 | `support_channel` | [Issues on the starter repo](https://github.com/nobody-wants-this/CRD-DS-workflow-starter/issues) | Where questions the sources can't answer go: a Slack or Teams channel, with link |
