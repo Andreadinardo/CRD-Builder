@@ -15,7 +15,7 @@ status:
 figma: https://www.figma.com/design/YLlx175NNUUH1fOS4XrcBi/Amount-Picker?node-id=34672-2056
 docs_site:
 related_crds:
-  dependency: []
+  dependency: [action-button]
   precedent: [input-field]
 last_updated: 2026-12-17
 ---

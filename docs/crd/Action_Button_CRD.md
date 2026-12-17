@@ -1,0 +1,179 @@
+---
+id: action-button
+name: Action Button
+version: 0.1.0
+format: 2
+lifecycle: active
+tier: core
+composition: composite
+category: actions
+status:
+  requirements: in_progress
+  design_specs: not_started
+  implementation: not_started
+  docs_guidance: in_progress
+figma: https://www.figma.com/design/qVJqgeYBPUG9eGDASGeV7D/Core-Components?node-id=34013-1755
+docs_site:
+related_crds:
+  dependency: [amount-picker]
+  precedent: [button]
+last_updated: 2026-12-17
+---
+
+# CRD: Action Button
+
+---
+
+# 1 · Requirements
+
+## Purpose
+
+Lets someone trigger an action with an icon alone, where a label would be redundant or there is
+no room for one.
+
+## Scope
+
+**In scope:**
+
+* Two surfaces, seven styles and four sizes
+
+**Out of scope:**
+
+* An action that needs explaining in words: Button
+* Moving to another location: Link
+* Switching a setting on or off: Toggle
+* Showing status or a count: Tag
+* Laying out several action buttons together, and the focus order between them: no component owns this yet
+
+## Anatomy
+
+* **Container**: the surface holding the icon
+* **Icon**: the glyph naming the action
+* **Focus ring**: the indicator drawn outside the container
+* **Spinner**: the moving indicator
+
+## Functional requirements
+
+* F1: An action button has exactly one surface: filled or bare.
+* F2: An action button has exactly one style: primary, secondary, tertiary, danger, outline, outline-inverted or inverted.
+* F3: An action button has exactly one size: small, medium, large or extra-large.
+* F4: Every action button has an icon.
+* F5: An action button has no label.
+* F6: The container is square.
+* F7: The container keeps its size when the icon is swapped.
+
+## States
+
+* S1: Default
+* S2: Hover
+* S3: Focus-visible
+* S4: Active (pressed)
+* S5: Disabled
+* S6: Waiting
+* S7: An action button is in exactly one state at a time.
+* S8: A disabled action button does not respond to pointer or keyboard input.
+* S9: The focus ring is shown in the focus-visible state only.
+* S10: The spinner is shown in the waiting state only.
+* S11: On the filled surface the container is visible in every state. On the bare surface it is visible in the hover, active and focus-visible states only.
+
+## Behaviour
+
+* B1: Activating an action button triggers its action.
+* B2: An action button in the waiting state ignores pointer and keyboard activation.
+* B3: An action button keeps focus when it enters the waiting state.
+* B4: The container keeps its size when it enters the waiting state.
+* B5: The spinner replaces the icon while the action button is waiting.
+
+## Content
+
+## Accessibility
+
+* A1: The consumer sets an action button's accessible name. The component provides no default.
+* A2: An action button in the waiting state exposes itself as busy.
+* A3: An action button's accessible name does not change while it is waiting.
+* A4: The icon is decorative and hidden from assistive technology, because the accessible name carries the meaning (A1).
+* A5: The spinner and the focus ring are hidden from assistive technology.
+
+## Integration
+
+**Composition rules:**
+
+* I1: The spinner is the design system's spinner component, not a local copy.
+
+**Children:** the spinner; icons from Ohmnicons.
+
+**Used in:** Amount Picker, as its decrement, increment and remove buttons.
+
+## Ruled out
+
+* Separate components for the two surfaces: they share one anatomy part for part, so two sets duplicated the same tokens and let their style and size vocabularies drift apart.
+* A label: an action button with a label is a Button.
+* An unvalidated state: MMDS has no agreed meaning for it, so it was dropped rather than defined. Carried from the Button CRD.
+* Leaving focus to the consumer: a standalone action button would then have no focus indicator at all.
+* Deriving the accessible name from the icon: icon names describe shapes, not actions, so a screen reader would announce the glyph instead of what happens.
+
+## Open questions
+
+| Question | Owner | By | Status |
+|---|---|---|---|
+| Which style and size combinations are excluded from the merged matrix, and why? Every style on both surfaces at every size is a large set, and none of it is designed yet. | Designer | Before design starts | open |
+| The Amount Picker CRD has the picker draw its own focus ring for the step buttons. Once this component has a focus state, that statement is obsolete and needs retiring. | Amount Picker CRD | Before the merge is designed | open |
+| The two sets' descriptions contradict each other on whether the filled surface has a waiting state. Both need rewriting as the sets merge. | Designer | When the sets merge | open |
+
+## Notes
+
+The merge is a proposal. Today the component ships as two sets with different style and size
+vocabularies, and this contract describes what they become.
+
+---
+
+# 2 · Design specifications
+
+## Properties in Figma
+
+## Design decisions
+
+* 2026-12-17: The two surfaces become one component rather than two. The designer chose this over a CRD per set; the reason is not yet recorded.
+* 2026-12-17: The merged component keeps the name Action Button, so the statements in the Amount Picker CRD that name it stay correct.
+* 2026-12-17: A focus-visible state is added (S3, S9). Neither set had one, and the only consumer worked around it by drawing its own ring.
+* 2026-12-17: Every style and size is available on both surfaces unless excluded with a reason, rather than each surface keeping whichever vocabulary it happens to have today.
+* 2026-12-17: The loading part is called the spinner across the button family, matching the component it instances and the Button CRD.
+
+---
+
+# 3 · Implementation
+
+## Implementation decisions
+
+## Dev notes & deviations
+
+---
+
+# 4 · Documentation guidance
+
+## Usage
+
+**When to use:**
+
+* An action whose icon is unmistakable and whose space is tight: a toolbar, a table row, a stepper
+* The same action repeated beside every item in a list
+
+**When not to use:**
+
+* The action needs explaining. Use Button, which has a label.
+* The control moves someone to another location. Use Link.
+
+**Patterns:**
+
+* Use the filled surface where the action has to be found without hunting for it.
+* Use the bare surface where the icon sits among content and a permanent surface would be noise.
+
+**Content:**
+
+* Name the action, not the glyph: "Add item", not "Plus".
+* Keep the name consistent wherever the same icon does the same job.
+
+## Gotchas
+
+* The container is square and does not grow with its icon (F7), so a glyph wider than the icon size will not fit.
+* There is no label to fall back on. A button without an accessible name is silent to a screen reader (A1).
