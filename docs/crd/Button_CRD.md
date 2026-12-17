@@ -1,7 +1,7 @@
 ---
 id: button
 name: Button
-version: 0.1.4
+version: 0.1.5
 format: 2
 lifecycle: built
 tier: core
@@ -122,7 +122,6 @@ The label names the action.
 |---|---|---|---|
 | The built set permits a leading and a trailing icon at once, which F5 forbids. Update the set. | Designer | Next Figma pass | open |
 | Does quaternary earn its place as a seventh style? Nothing written says what it is for. | Designer | Before design specs close | open |
-| The inverted focus colour now exists but nothing binds it. The inverted styles' focus rings still use the standard focus colour, which cannot be seen on a dark surface. | Designer | Before the branch is merged | open |
 | Should Action Button and Icon Button merge? Their anatomy is identical part for part. | Designer | When the icon buttons get their CRD | deferred: belongs to the icon buttons |
 | Which state names does MMDS use system-wide? This CRD uses the names in the button's Figma set; the Input Field CRD uses Rest, Focus and Error for the same ideas. | Designer | Before the next CRD is written | open |
 | MMDS has no token for a dark surface, so the inverted outline style has nothing to sit on. Proposed: `alias/color/container/inverse` in MM - Tokens, pointing at the existing dark core grey. | Designer | Before another component needs a dark surface | open |
