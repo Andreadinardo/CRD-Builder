@@ -1,7 +1,7 @@
 ---
 id: amount-picker
 name: Amount Picker
-version: 0.1.2
+version: 0.1.3
 format: 2
 lifecycle: active
 tier: core
@@ -54,7 +54,7 @@ up or down or by typing it. Keeps the value inside the limits the consumer sets.
 
 - **Label** (optional): names the quantity, above the container. Shown by default
 - **Container**: the bordered box holding the decrement button, value and increment button; its
-  border shows hover, focus and error
+  border shows hover and error
 - **Decrement button**: an Action Button with the Minus icon, at the start of the container
 - **Value**: the current quantity, centred between the buttons; the user can type into it
 - **Increment button**: an Action Button with the Plus icon, at the end of the container
@@ -106,12 +106,12 @@ up or down or by typing it. Keeps the value inside the limits the consumer sets.
 
 * S1: Rest: not focused, no error.
 * S2: Hover: the container border changes as in Input Field (S2), with the same fade (S15).
-* S3: Focus on the value: the container border changes as in Input Field (S3), with the same fade
-  (S15). No focus ring outside the container.
+* S3: Focus on the value: a ring on the value's segment, like the step buttons' rings (S4); the
+  container border stays as it is. No focus ring outside the container.
 * S4: Focus on a step button: a ring on that button's segment, drawn by the picker, fully visible
   inside the container.
 * S5: Error: the error text shows above the help text; the container border takes the error
-  colour. Focus + error as in Input Field (S6).
+  colour. With focus, the border stays in the error colour and the value's ring shows (S3).
 * S6: Step button at its limit: the decrement button or increment button looks disabled and stays
   focusable. Tinted pickers use the Action Button disabled style; bare pickers grey the icon only.
 * S7: Read-only: the value is visible but can't be changed.
@@ -187,6 +187,7 @@ saving, removal and focus after removal.
 - Removing on a press of the unchanged decrement button: removal would come with no warning.
 - Success state: a quantity has no clear "valid" moment, and it adds noise in carts.
 - Loading state in the picker: it blocks fast tapping; saving belongs to the cart row.
+- Container-wide focus on the value, as in Input Field: it covers the step buttons, which have their own focus.
 - Focus ring outside the container: ruled out in Input Field, since it gets clipped in table cells
   and overlaps neighbours.
 - Accelerating repeat on hold: easy to overshoot.
@@ -231,7 +232,7 @@ saving, removal and focus after removal.
 
 ## Design decisions
 
-* 2026-12-17: Its own component, reusing Input Field's container look and states (S2, S3, S5): quantity rules stay out of every number field.
+* 2026-12-17: Its own component, reusing Input Field's container look and states (S2, S5): quantity rules stay out of every number field.
 * 2026-12-17: Name kept from the existing Figma set: it matches current usage.
 * 2026-12-17: Defaults of min 1, no max and step 1 (F2, F21): a cart can't order zero, and removal belongs to remove mode.
 * 2026-12-17: Consumer-set step with rounding on blur (F3, F21, F22): B2B products sell in packs, and building it once stops teams inventing their own.
@@ -245,13 +246,14 @@ saving, removal and focus after removal.
 * 2026-12-17: No success or loading state (F18, F19): saving and server feedback belong to the consumer.
 * 2026-12-17: Step buttons stay Action Buttons (I1): square, icon-only buttons already exist there.
 * 2026-12-17: Holding a step button repeats (B6): fast for large quantities; announcing only on release (A4) avoids a flood of announcements.
-* 2026-12-17: Hover and focus as in Input Field (S2, S3): pickers and fields match in forms.
+* 2026-12-17: Hover as in Input Field (S2): pickers and fields match in forms.
+* 2026-12-17: Focus marks only the focused part: the value, decrement or increment segment (S3, S4): with three tab stops, a container-wide ring would also cover buttons that don't take the value's keys.
 * 2026-12-17: Three tab stops plus spinbutton keys (A1, A2, B1, B2): serves both button users and arrow-key users.
 * 2026-12-17: No placeholder (F9): the value is never empty after it loses focus.
 * 2026-12-17: Fluid width with a minimum (F17): fits grids and cart columns without shifting as digits are added.
 * 2026-12-17: The picker draws the step buttons' focus ring, not Action Button (S4, I4): Action Button's own focus will be an outside ring, like Button's, which the container would clip.
 * 2026-12-17: Step buttons keep the container's outer corners and square their inner corners, with the focus ring above the border (S4): a fully rounded ring under the border doubled the edge and left a notch.
-* 2026-12-17: Step-button focus ring uses alias/color/interaction/primary/active/base, the value's focus border colour (S3, S4): focus looks the same on every part of the picker.
+* 2026-12-17: Focus rings use alias/color/interaction/primary/active/base, Input Field's focus border colour (S3, S4): focus looks the same in fields and pickers.
 * 2026-12-17: At a limit, tinted pickers use the Action Button disabled style and bare pickers grey only the icon (S6): designer's call, to keep the bare limit subtle.
 
 ---
