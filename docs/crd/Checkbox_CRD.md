@@ -1,7 +1,7 @@
 ---
 id: checkbox
 name: Checkbox
-version: 0.1.0
+version: 0.1.1
 format: 2
 lifecycle: active
 tier: core
@@ -66,7 +66,7 @@ or the selection of an item, such as a table row. Used alone or repeated for eac
 * F6: The check mark shows only when the checkbox is checked.
 * F7: The indeterminate mark shows only when the checkbox is indeterminate.
 * [review] F8: The label is visually hidden only where the surrounding context names the option, such as a table row or its select-all header.
-* F9: A checkbox with a visually hidden label takes its accessible name from the consumer.
+* F9: A checkbox with a visually hidden label keeps its label text, which assistive technology announces as its name.
 * [open] F10: The description shows only with a visible label.
 * F11: The label and description wrap onto as many lines as they need and never truncate.
 * F12: The box aligns with the first line of the label.
@@ -144,6 +144,7 @@ with an apply action.
 * A required or optional marker: almost every checkbox is optional, and a required one says so in its label.
 * Native disabled, skipped by Tab: keyboard and screen reader users couldn't find out why an option is off.
 * An animated check mark: value changes should feel immediate.
+* A waiting state: the value changes on the page straight away, so there is nothing to wait for.
 * Error text replacing the description: the user loses the context that may explain the fix.
 * Hover on read-only: hover suggests the value can be changed.
 
@@ -177,9 +178,9 @@ state.
 | label | Text | Checkbox label | — | The label |
 | description | Text | Supporting description | — | The description |
 | errorText | Text | Error message | — | The error text, in error and error-hover only |
-| showLabel | Boolean | true | — | Off hides the label visually (F8), and the description and error text with it (F10) |
-| showDescription | Boolean | false | — | Shows the description |
-| showErrorText | Boolean | true | — | Turn off when a Checkbox group shows the message (F22) |
+| hasLabel | Boolean | true | — | Off hides the label visually (F8), and the description and error text with it (F10) |
+| hasDescription | Boolean | false | — | Shows the description |
+| hasErrorText | Boolean | true | — | Turn off when a Checkbox group shows the message (F22) |
 
 ## Design decisions
 
@@ -210,6 +211,8 @@ state.
 * 2026-12-18: The error outline meets non-text contrast with the current error colour, so that question is closed.
 * 2026-12-18: The disabled box drops the striped fill for Button's new flat disabled fill (S13), which also removes its primitive binding.
 * 2026-12-18: The disabled box keeps its border, unlike disabled Button, because the flat fill alone barely shows against the page.
+* 2026-12-18: On/off properties use the has… form, matching MMDS naming; the focus-visible axis keeps Button's spelling.
+* 2026-12-18: The focus ring keeps Button's width rather than the thinner semantic focus border, because a thin ring around a small box is hard to see.
 
 ---
 
@@ -242,7 +245,7 @@ state.
 * Show the error after a submit attempt, not when focus leaves the checkbox: tabbing past an unchecked box isn't a mistake. Clear it as soon as the value changes (B3).
 * Use read-only for a value the user should see but can't change, such as on a review or summary screen.
 * Use disabled for an option the user can't choose right now, such as a feature not in their plan, and say why in the description. It stays focusable, so everyone can read the reason (B5).
-* Hide the label only for row selection in data tables, and pass an accessible name (F8, F9).
+* Hide the label only for row selection in data tables, and keep its text, such as "Select all orders" (F8, F9).
 * Use indeterminate only on a parent checkbox whose children are partly checked.
 
 **Content:**
