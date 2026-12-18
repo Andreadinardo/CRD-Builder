@@ -153,8 +153,6 @@ with an apply action.
 |---|---|---|---|
 | Does Checkbox group show the message for its checkboxes' errors (F22), or does each checkbox show its own error text? | Checkbox group CRD | Before Checkbox group is designed | open |
 | When is the ERP Components checkbox deprecated in favour of this one? | ERP Components library owner | When Checkbox ships | open |
-| The Button CRD says disabled buttons dropped their pattern fill, but disabled buttons in Core Components still have it. Which is right? S13 follows the answer. | Button CRD | Before Checkbox design specs close | open |
-| The unchecked disabled box binds a primitive, `core/color/gray/tint95`, instead of a semantic token. | Designer | Design pass | open |
 
 ## Notes
 
@@ -210,6 +208,8 @@ state.
 * 2026-12-18: Disabled checkboxes show the focus ring, because they are focusable (B5, S8).
 * 2026-12-18: The description is off by default, so simple options carry no filler text.
 * 2026-12-18: The error outline meets non-text contrast with the current error colour, so that question is closed.
+* 2026-12-18: The disabled box drops the striped fill for Button's new flat disabled fill (S13), which also removes its primitive binding.
+* 2026-12-18: The disabled box keeps its border, unlike disabled Button, because the flat fill alone barely shows against the page.
 
 ---
 
