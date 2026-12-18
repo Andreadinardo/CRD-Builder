@@ -3,7 +3,7 @@ id: checkbox
 name: Checkbox
 version: 0.1.0
 format: 2
-lifecycle: requested
+lifecycle: active
 tier: core
 composition: basic
 category: forms
