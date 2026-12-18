@@ -9,7 +9,7 @@ composition: basic
 category: forms
 status:
   requirements: in_progress
-  design_specs: not_started
+  design_specs: in_progress
   implementation: not_started
   docs_guidance: in_progress
 figma: https://www.figma.com/design/qVJqgeYBPUG9eGDASGeV7D/Core-Components?node-id=33714-56
@@ -153,11 +153,6 @@ with an apply action.
 |---|---|---|---|
 | Does Checkbox group show the message for its checkboxes' errors (F22), or does each checkbox show its own error text? | Checkbox group CRD | Before Checkbox group is designed | open |
 | When is the ERP Components checkbox deprecated in favour of this one? | ERP Components library owner | When Checkbox ships | open |
-| The focus ring in Figma is 1px and its width is unbound; Button draws its ring at the active border width. | Designer | Design pass | open |
-| The disabled variants have no focus ring, but disabled checkboxes are focusable (B5, S8). | Designer | Design pass | open |
-| The Button CRD says disabled buttons dropped their pattern fill, but disabled buttons in Core Components still have it. Which is right? S13 follows the answer. | Button CRD | Before Checkbox design specs close | open |
-| The unchecked disabled box binds a primitive, `core/color/gray/tint95`, instead of a semantic token. | Designer | Design pass | open |
-| The error colour on the box outline may fall below non-text contrast. | Designer | When the error token is updated | deferred: no other semantic red exists yet; the token will be updated later |
 
 ## Notes
 
@@ -176,6 +171,15 @@ state.
 
 | Property | Type | Default | Options | Description |
 |---|---|---|---|---|
+| value | Variant | unchecked | unchecked, checked, indeterminate | The value (F1) |
+| state | Variant | default | default, hover, error, error-hover, read-only, disabled | Error-hover is hover on an error checkbox (S11) |
+| focus-visible | Variant | false | false, true | Shows the focus ring (S7) |
+| label | Text | Checkbox label | — | The label |
+| description | Text | Supporting description | — | The description |
+| errorText | Text | Error message | — | The error text, in error and error-hover only |
+| showLabel | Boolean | true | — | Off hides the label visually (F8), and the description and error text with it (F10) |
+| showDescription | Boolean | false | — | Shows the description |
+| showErrorText | Boolean | true | — | Turn off when a Checkbox group shows the message (F22) |
 
 ## Design decisions
 
@@ -194,6 +198,18 @@ state.
 * 2026-12-18: State names follow Button's (default, hover, focus-visible, error, read-only, disabled), so the two components share one vocabulary.
 * 2026-12-18: The consumer decides when to show the error (B3), because a checkbox can't tell when its form is submitted.
 * 2026-12-18: This Checkbox replaces the ERP Components checkbox, so the marketplace and back office use one component.
+* 2026-12-18: Variants are value × state × focus-visible; focus-visible is its own axis because it combines with every value and state (S8).
+* 2026-12-18: Error-hover is a state of its own, because error checkboxes show hover (S11) and need their own look for it.
+* 2026-12-18: The label uses the regular weight, so a list of options doesn't read as a list of headings.
+* 2026-12-18: Hover, error-hover and read-only reuse existing interaction colours, so Checkbox adds no tokens.
+* 2026-12-18: Error-hover darkens instead of lightening like other hovers, because the lighter danger hover fails non-text contrast.
+* 2026-12-18: The unchecked read-only box uses the darker muted grey, not the disabled border, because read-only is still operable and must stay visible.
+* 2026-12-18: The focus ring matches Button's width and follows the box's corners at its offset.
+* 2026-12-18: Disabled checkboxes show the focus ring, because they are focusable (B5, S8).
+* 2026-12-18: The description is off by default, so simple options carry no filler text.
+* 2026-12-18: The error outline meets non-text contrast with the current error colour, so that question is closed.
+* 2026-12-18: The disabled box drops the striped fill for Button's new flat disabled fill (S13), which also removes its primitive binding.
+* 2026-12-18: The disabled box keeps its border, unlike disabled Button, because the flat fill alone barely shows against the page.
 
 ---
 
