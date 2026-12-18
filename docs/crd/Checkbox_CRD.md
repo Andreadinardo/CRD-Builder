@@ -66,7 +66,7 @@ or the selection of an item, such as a table row. Used alone or repeated for eac
 * F6: The check mark shows only when the checkbox is checked.
 * F7: The indeterminate mark shows only when the checkbox is indeterminate.
 * [review] F8: The label is visually hidden only where the surrounding context names the option, such as a table row or its select-all header.
-* F9: A checkbox with a visually hidden label takes its accessible name from the consumer.
+* F9: A checkbox with a visually hidden label keeps its label text, which assistive technology announces as its name.
 * [open] F10: The description shows only with a visible label.
 * F11: The label and description wrap onto as many lines as they need and never truncate.
 * F12: The box aligns with the first line of the label.
@@ -245,7 +245,7 @@ state.
 * Show the error after a submit attempt, not when focus leaves the checkbox: tabbing past an unchecked box isn't a mistake. Clear it as soon as the value changes (B3).
 * Use read-only for a value the user should see but can't change, such as on a review or summary screen.
 * Use disabled for an option the user can't choose right now, such as a feature not in their plan, and say why in the description. It stays focusable, so everyone can read the reason (B5).
-* Hide the label only for row selection in data tables, and pass an accessible name (F8, F9).
+* Hide the label only for row selection in data tables, and keep its text, such as "Select all orders" (F8, F9).
 * Use indeterminate only on a parent checkbox whose children are partly checked.
 
 **Content:**
