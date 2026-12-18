@@ -1,7 +1,7 @@
 ---
 id: checkbox
 name: Checkbox
-version: 0.1.1
+version: 0.1.2
 format: 2
 lifecycle: active
 tier: core
@@ -213,6 +213,7 @@ state.
 * 2026-12-18: The disabled box keeps its border, unlike disabled Button, because the flat fill alone barely shows against the page.
 * 2026-12-18: On/off properties use the has… form, matching MMDS naming; the focus-visible axis keeps Button's spelling.
 * 2026-12-18: The focus ring keeps Button's width rather than the thinner semantic focus border, because a thin ring around a small box is hard to see.
+* 2026-12-18: The box's corner radius has its own token, grouped with the box's border-width tokens, so the box's border settings sit together.
 
 ---
 
