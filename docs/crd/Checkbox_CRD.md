@@ -16,8 +16,8 @@ figma: https://www.figma.com/design/qVJqgeYBPUG9eGDASGeV7D/Core-Components?node-
 docs_site:
 related_crds:
   dependency: []
-  precedent: []
-last_updated: 2026-12-18
+  precedent: [tabs]
+last_updated: 2026-12-20
 ---
 
 # CRD: Checkbox
