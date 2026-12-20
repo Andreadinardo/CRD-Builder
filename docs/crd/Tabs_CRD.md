@@ -9,10 +9,10 @@ composition: composite
 category: navigation
 status:
   requirements: in_progress
-  design_specs: not_started
+  design_specs: in_progress
   implementation: not_started
   docs_guidance: in_progress
-figma: https://www.figma.com/design/qVJqgeYBPUG9eGDASGeV7D/branch/YyYOiY2o4JiTJmifiJVvib/Core-Components?node-id=33714-73
+figma: https://www.figma.com/design/qVJqgeYBPUG9eGDASGeV7D/branch/YyYOiY2o4JiTJmifiJVvib/Core-Components?node-id=34929-1250
 docs_site:
 related_crds:
   dependency: []
@@ -59,7 +59,7 @@ from a row of labelled tabs that stays in place.
 * **Status icon** (optional): a glyph after the label flagging the state of the tab's content, such as errors
 * **Divider**: the line between two neighbouring tabs
 * **Selection line**: the line under the selected tab
-* **Focus ring**: the indicator drawn around the tab with keyboard focus
+* **Focus ring**: the indicator drawn inside the tab's edges with keyboard focus
 
 ## Functional requirements
 
@@ -77,6 +77,7 @@ from a row of labelled tabs that stays in place.
 * F12: When the tabs at equal widths can't fit their labels, a filled bar sizes each tab to its content instead.
 * F13: Labels never truncate or wrap.
 * F14: When the tabs are wider than the bar, the bar scrolls sideways.
+* F15: A selected tab can't be disabled.
 
 ## States
 
@@ -116,7 +117,7 @@ from a row of labelled tabs that stays in place.
 * I2: The dot is the dot type of the MMDS Indicator component, not a local copy.
 * I3: Tabs renders no panels. In panel mode, the consumer provides one panel per tab and links it to its tab (A2).
 
-**Children:** Badge; Indicator (dot type); the icon from Ohmnicons.
+**Children:** Badge; Indicator (dot type, and the indicator type as the status icon); the icon from Ohmnicons.
 
 **Used in:** not yet enumerated.
 
@@ -139,6 +140,7 @@ from a row of labelled tabs that stays in place.
 * Arrow keys between tabs in link mode: unexpected on links.
 * Announcing badge, dot or status icon changes: busy counts would interrupt users.
 * Disabled tabs skipped by the keyboard: screen reader users would never learn the tab exists.
+* Tabs with an icon and no label: no evidenced need.
 
 ## Open questions
 
@@ -146,10 +148,9 @@ from a row of labelled tabs that stays in place.
 |---|---|---|---|
 | Does this Tabs replace the ERP Components Tab, as Checkbox replaced the ERP checkbox? | Designer | Before dev | open |
 | Disabled tabs keep a striped image fill, which no token can bind and no re-theme can follow. Button and Checkbox moved to a flat disabled fill. Does Tabs follow them? | MMDS design team | Before design specs close | open |
-| Is the status icon the Indicator component the built set uses today, or an icon from Ohmnicons? | Designer | Before design starts | open |
-| Can a tab show its icon without a label? If so, it needs a text name and a tooltip. | Designer | Before design starts | open |
-| The focus ring drawn outside a tab can be clipped by the scrolling bar. Does it sit inside the tab, or does the bar leave room for it? | Designer | During design | open |
-| The built set predates this contract: selected is named "active", focus is an underline on the state axis, pressed and selected hover are missing, density is named differently on the bar and the tab, the badge sits before the icon, the last tab has a divider, fill is offered on 5 to 8 tabs, and link mode isn't shown. Update the set. | Designer | Next Figma pass | open |
+| The new sets on the Tabs page follow this contract; the existing TabHeader and _TabItem stay until they are replaced. When are they replaced? | Designer | Before the library is published | open |
+| Button names its pressed state "active"; this CRD (S4) and the new set call it "pressed". Which name does MMDS use? | Designer | Before design specs close | open |
+| The line under unselected tabs has no width token; the only matching token is the selection line's. Which token should it bind? | Designer | Before design specs close | open |
 
 ## Notes
 
@@ -161,6 +162,19 @@ from a row of labelled tabs that stays in place.
 
 | Property | Type | Default | Options | Description |
 |---|---|---|---|---|
+| Tab: `selected` | Variant | false | true, false | |
+| Tab: `state` | Variant | default | default, hover, pressed, disabled | Disabled has no selected variant (F15) |
+| Tab: `focus-visible` | Variant | false | false, true | |
+| Tab: `density` | Variant | default | default, condensed | Set the same on the bar and every tab (F9) |
+| Tab: `label` | Text | Label | | |
+| Tab: `hasIcon` | Boolean | false | | |
+| Tab: `icon` | Instance swap | Icon placeholder | Ohmnicons | |
+| Tab: `hasIndicator` | Boolean | false | | |
+| Tab: `indicator` | Instance swap | Dot | Badge, Dot, Indicator | One at a time (F6) |
+| Tab: `hasDivider` | Boolean | true | | Off on the last tab (F8) |
+| Bar: `tabs` | Variant | 2 | 2 to 8 | |
+| Bar: `density` | Variant | default | default, condensed | |
+| Bar: `fill` | Variant | false | true, false | Only on 2 to 4 tabs (F11) |
 
 ## Design decisions
 
@@ -172,6 +186,8 @@ from a row of labelled tabs that stays in place.
 * 2026-12-20: Disabled tabs stay focusable (A8), following Checkbox.
 * 2026-12-20: Disabled tabs keep the striped fill for now, unlike Button and Checkbox, until the team answers the open question.
 * 2026-12-20: Automatic selection is the default in panel mode (B1), as the WAI-ARIA Authoring Practices recommend; manual is for panels that load slowly.
+* 2026-12-20: The focus ring is drawn inside the tab's edges, so the scrolling bar can't clip it.
+* 2026-12-20: The status icon is the Indicator component's indicator type, as in the existing set.
 * 2026-12-20: The height property is Density, default or condensed, on both the bar and the tab (F9), because an axis can take a third value later without a rename. Condensed is for dense screens, such as cards, side panels and back-office tables.
 
 ---
