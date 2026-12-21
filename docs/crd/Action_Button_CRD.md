@@ -1,7 +1,7 @@
 ---
 id: action-button
 name: Action Button
-version: 0.1.4
+version: 0.1.5
 format: 2
 lifecycle: active
 tier: core
@@ -12,7 +12,7 @@ status:
   design_specs: in_progress
   implementation: not_started
   docs_guidance: in_progress
-figma: https://www.figma.com/design/qVJqgeYBPUG9eGDASGeV7D/Core-Components?node-id=34013-1755
+figma: https://www.figma.com/design/qVJqgeYBPUG9eGDASGeV7D/Core-Components?node-id=34997-181
 docs_site:
 related_crds:
   dependency: []
@@ -35,7 +35,7 @@ no room for one.
 
 **In scope:**
 
-* Two shapes, six styles and four sizes
+* Two shapes, seven styles and four sizes
 
 **Out of scope:**
 
@@ -55,12 +55,14 @@ no room for one.
 ## Functional requirements
 
 * F1: An action button has exactly one shape: regular or pill.
-* F2: An action button has exactly one style: primary, secondary, tertiary, danger, outline or outline-inverted.
+* F2: An action button has exactly one style: primary, secondary, tertiary, danger, danger-subtle, outline or outline-inverted.
 * F3: An action button has exactly one size: small, medium, large or extra-large.
 * F4: Every action button has an icon.
 * F5: An action button has no label.
 * F6: The container is square.
 * F7: The container keeps its size when the icon is swapped.
+* F8: The consumer can hide the focus ring when a parent provides a replacement focus indicator.
+* F9: At every size, the regular shape supports primary, secondary, tertiary, danger, outline and outline-inverted; the pill shape supports tertiary, outline-inverted and danger-subtle.
 
 ## States
 
@@ -106,10 +108,9 @@ no room for one.
 
 ## Ruled out
 
-* Separate components for the two shapes: they share one anatomy part for part and differ only in corner radius, so two sets duplicated the same tokens and let their style and size vocabularies drift apart.
+* Separate contracts for regular and pill shapes: both share one Action Button contract; Figma splits supported shape/style pairs only to stay within its variant cap.
 * A surface axis separating a filled treatment from a bare one: the styles already carry that difference, so an axis would duplicate them.
 * A quiet counterpart for every style: the list would double, and every component after this one would inherit a vocabulary where half the entries are variations of the other half.
-* Tying the quiet treatment to the shape: corner radius and colour treatment are independent, and welding them would stop a pill from ever being emphatic.
 * A label: an action button with a label is a Button.
 * An unvalidated state: MMDS has no agreed meaning for it, so it was dropped rather than defined. Carried from the Button CRD.
 * Leaving focus to the consumer: a standalone action button would then have no focus indicator at all.
@@ -119,16 +120,8 @@ no room for one.
 
 | Question | Owner | By | Status |
 |---|---|---|---|
-| Which style and size combinations are excluded from the merged matrix, and why? Every style on both shapes at every size is a large set, and none of it is designed yet. | Designer | Before design starts | open |
-| The Amount Picker CRD has the picker draw its own focus ring for the step buttons. Once this component has a focus state, that statement is obsolete and needs retiring. | Designer | Before the merge is designed | open |
-| Mapping the quieter destructive style onto the existing one makes it filled at rest, which is a large change for a destructive action sitting in a list or a table row. Is a quiet destructive treatment needed after all? | Designer | Before design starts | open |
-| The two sets' descriptions contradict each other on whether the square-cornered set has a waiting state. Both need rewriting as the sets merge. | Designer | When the sets merge | open |
 
 ## Notes
-
-The merge is a proposal. Today the component ships as two sets with different style and size
-vocabularies, and this contract describes what they become. The two sets differ structurally
-only in the container's corner radius.
 
 ---
 
@@ -136,24 +129,28 @@ only in the container's corner radius.
 
 ## Properties in Figma
 
+Nine component sets encode the supported shape/style pairs. Each set exposes:
+
 | Property | Type | Default | Options | Description |
 |---|---|---|---|---|
 | icon | instance swap | Plus | Ohmnicons components | F4, F7 |
-| loadingIcon | instance swap | Spinner | Spinner component | F4, B5 |
-| style | variant | primary | primary, secondary, tertiary, danger, outline, outline-inverted | F2 |
-| size | variant | large | large, medium, small | F3 |
-| state | variant | default | default, hover, active, disabled, waiting | S1–S6 |
+| loadingIcon | instance swap | Spinner | Spinner component | B5 |
+| Show focus ring | boolean | true | | F8 |
+| size | variant | extra-large | extra-large, large, medium, small | F3 |
+| state | variant | default | default, hover, focus-visible, active, disabled, waiting | S1–S6, S9, S10 |
 
 ## Design decisions
 
-* 2026-12-21: The shipped set has 90 variants: 6 styles × 3 sizes × 5 states. It exposes icon and loadingIcon instance swaps but no shape axis or extra-large size; the merged shape and size proposal remains separate from the shipped set.
+* 2026-12-21: The merged set uses Icon Button's four-step size ladder and defaults to its largest size (F3), preserving both source sets' default dimensions and avoiding different dimensions sharing a name.
+* 2026-12-21: Both destructive treatments remain available (F2), preserving the filled and quiet use cases in the source sets.
+* 2026-12-21: Both source sets include the waiting state (S6), so the merged component keeps it.
+* 2026-12-21: The parent can provide a replacement focus indicator (F8): Amount Picker clips a ring drawn outside the focused segment.
 * 2026-12-17: The two sets become one component whose shapes differ only in corner radius, as the regular and pill shapes of the button already do. The designer gave this as the reason for merging them.
-* 2026-12-17: The quieter set's styles map onto the existing vocabulary rather than joining it: its leading style becomes tertiary, its inverted style becomes outline-inverted, and its destructive style becomes danger. The designer chose this over keeping a parallel quiet style for each colour, which would have left the list twice as long with half of it variations of the other half. The merged list is six styles, not seven.
 * 2026-12-17: Mapping has visual consequences the design has to absorb: the quiet leading style's hover becomes a pale wash instead of a solid fill, and the quiet inverted style gains its outline at rest.
 * 2026-12-17: The merged component has no axis for a filled or bare treatment. Both sets already vary that by style: the one with no fill at rest and a fill from hover onwards exists in each of them under a different style name.
 * 2026-12-17: The merged component keeps the name Action Button, so the statements in the Amount Picker CRD that name it stay correct.
 * 2026-12-17: A focus-visible state is added (S3, S9). Neither set had one, and the only consumer worked around it by drawing its own ring.
-* 2026-12-17: Every style and size is available on both shapes unless excluded with a reason, rather than each shape keeping whichever vocabulary it happens to have today.
+* 2026-12-21: Regular keeps the six Action Button styles; pill maps Icon Button primary, inverted and danger to tertiary, outline-inverted and danger-subtle. This avoids inventing treatments and keeps each set within Figma's 30-variant cap.
 * 2026-12-17: The loading part is called the spinner across the button family, matching the component it instances and the Button CRD.
 
 ---

@@ -1,7 +1,7 @@
 ---
 id: button
 name: Button
-version: 0.1.5
+version: 0.1.6
 format: 2
 lifecycle: built
 tier: core
@@ -40,8 +40,7 @@ The label names the action.
 **Out of scope:**
 
 * Moving to another location: Link
-* An icon-only action on a filled square surface: Action Button
-* An icon-only utility action with a circular hover surface: Icon Button
+* An icon-only action: Action Button
 * Switching a setting on or off: Toggle
 * Choosing one of several exclusive options: SegmentedControl
 * Showing status or a count: Tag
@@ -122,9 +121,8 @@ The label names the action.
 |---|---|---|---|
 | The built set permits a leading and a trailing icon at once, which F5 forbids. Update the set. | Designer | Next Figma pass | open |
 | Does quaternary earn its place as a seventh style? Nothing written says what it is for. | Designer | Before design specs close | open |
-| Should Action Button and Icon Button merge? Their anatomy is identical part for part. | Designer | When the icon buttons get their CRD | deferred: belongs to the icon buttons |
 | Which state names does MMDS use system-wide? This CRD uses the names in the button's Figma set; the Input Field CRD uses Rest, Focus and Error for the same ideas. | Designer | Before the next CRD is written | open |
-| MMDS has no token for a dark surface, so the inverted outline style has nothing to sit on. Proposed: `alias/color/container/inverse` in MM - Tokens, pointing at the existing dark core grey. | Designer | Before another component needs a dark surface | open |
+| Which published surface token should host the inverted outline style? | Designer | Before another component needs a dark surface | deferred |
 
 ## Notes
 
@@ -146,6 +144,7 @@ The spinner has no CRD of its own.
 ## Design decisions
 
 * 2026-12-21: The public set exposes shape, style, state and size as four variant properties: 252 combinations follow from 2 shapes × 7 styles × 6 states × 3 sizes.
+* 2026-12-21: Action Button now owns icon-only use across both former sets; Button remains the labelled component.
 * 2026-12-17: The contract describes the button as it ships, and the built component is updated wherever it diverges from the contract. The designer chose this over specifying a target button and treating what ships as a gap.
 * 2026-12-17: Both shapes are kept and the pill's job is written into section 4, so the choice between them stops being taste.
 * 2026-12-17: All seven styles are kept for now; quaternary is queried rather than cut, because cutting a style breaks every consumer using it.
@@ -156,6 +155,7 @@ The spinner has no CRD of its own.
 * 2026-12-17: The regular focus ring's radius is the button's own radius plus the ring's offset. Figma cannot bind a sum, so the value is held in a token and has to be changed by hand if either part moves. The designer kept the existing button-scoped token rather than a general one, because no other component's focus is drawn this way.
 * 2026-12-17: The inverted styles get a focus colour of their own, the lighter blue the focus ring used before this change. One colour cannot serve both surfaces, because the token collection has a single mode. The designer approved the new token.
 * 2026-12-17: The documentation shows the inverted outline style on a dark panel, because it is white on transparent and cannot be seen on the library's own background. The panel is documentation, not part of the component.
+* 2026-12-21: The inverted-outline demo backdrop is deferred until MMDS has an approved surface token.
 
 ---
 
@@ -180,7 +180,7 @@ The spinner has no CRD of its own.
 **When not to use:**
 
 * For navigation. A link styled as a button still has to behave like a link: use Link.
-* For an icon-only action. Action Button sits on a filled square; Icon Button is a bare utility icon with a circular hover.
+* For an icon-only action. Use Action Button.
 
 **Patterns:**
 
