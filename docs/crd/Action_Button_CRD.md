@@ -144,6 +144,7 @@ Nine component sets encode the supported shape/style pairs. Each set exposes:
 * 2026-12-21: The merged set uses Icon Button's four-step size ladder and defaults to its largest size (F3), preserving both source sets' default dimensions and avoiding different dimensions sharing a name.
 * 2026-12-21: Both destructive treatments remain available (F2), preserving the filled and quiet use cases in the source sets.
 * 2026-12-21: Both source sets include the waiting state (S6), so the merged component keeps it.
+* 2026-12-21: The regular focus ring binds `core/border/radius/large`, the token the regular Button's ring uses, so the two rings change together; the pill ring binds `core/border/radius/circle`, as the pill Button's does.
 * 2026-12-21: The parent can provide a replacement focus indicator (F8): Amount Picker clips a ring drawn outside the focused segment.
 * 2026-12-17: The two sets become one component whose shapes differ only in corner radius, as the regular and pill shapes of the button already do. The designer gave this as the reason for merging them.
 * 2026-12-17: Mapping has visual consequences the design has to absorb: the quiet leading style's hover becomes a pale wash instead of a solid fill, and the quiet inverted style gains its outline at rest.
