@@ -9,7 +9,7 @@ composition: composite
 category: actions
 status:
   requirements: in_progress
-  design_specs: not_started
+  design_specs: in_progress
   implementation: not_started
   docs_guidance: in_progress
 figma: https://www.figma.com/design/qVJqgeYBPUG9eGDASGeV7D/Core-Components?node-id=34013-746
@@ -136,8 +136,16 @@ The spinner has no CRD of its own.
 
 ## Properties in Figma
 
+| Property | Type | Default | Options | Description |
+|---|---|---|---|---|
+| shape | variant | regular | regular, pill | F1 |
+| style | variant | primary | primary, secondary, tertiary, quaternary, danger, outline, outline-inverted | F2 |
+| state | variant | default | default, hover, active, focus-visible, disabled, waiting | F7–F10 |
+| size | variant | small | small, medium, large | F3 |
+
 ## Design decisions
 
+* 2026-12-21: The public set exposes shape, style, state and size as four variant properties: 252 combinations follow from 2 shapes × 7 styles × 6 states × 3 sizes.
 * 2026-12-17: The contract describes the button as it ships, and the built component is updated wherever it diverges from the contract. The designer chose this over specifying a target button and treating what ships as a gap.
 * 2026-12-17: Both shapes are kept and the pill's job is written into section 4, so the choice between them stops being taste.
 * 2026-12-17: All seven styles are kept for now; quaternary is queried rather than cut, because cutting a style breaks every consumer using it.
