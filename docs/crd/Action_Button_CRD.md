@@ -9,7 +9,7 @@ composition: composite
 category: actions
 status:
   requirements: in_progress
-  design_specs: not_started
+  design_specs: in_progress
   implementation: not_started
   docs_guidance: in_progress
 figma: https://www.figma.com/design/qVJqgeYBPUG9eGDASGeV7D/Core-Components?node-id=34013-1755
@@ -17,7 +17,7 @@ docs_site:
 related_crds:
   dependency: []
   precedent: [button]
-last_updated: 2026-12-17
+last_updated: 2026-12-21
 ---
 
 # CRD: Action Button
@@ -136,8 +136,17 @@ only in the container's corner radius.
 
 ## Properties in Figma
 
+| Property | Type | Default | Options | Description |
+|---|---|---|---|---|
+| icon | instance swap | Plus | Ohmnicons components | F4, F7 |
+| loadingIcon | instance swap | Spinner | Spinner component | F4, B5 |
+| style | variant | primary | primary, secondary, tertiary, danger, outline, outline-inverted | F2 |
+| size | variant | large | large, medium, small | F3 |
+| state | variant | default | default, hover, active, disabled, waiting | S1–S6 |
+
 ## Design decisions
 
+* 2026-12-21: The shipped set has 90 variants: 6 styles × 3 sizes × 5 states. It exposes icon and loadingIcon instance swaps but no shape axis or extra-large size; the merged shape and size proposal remains separate from the shipped set.
 * 2026-12-17: The two sets become one component whose shapes differ only in corner radius, as the regular and pill shapes of the button already do. The designer gave this as the reason for merging them.
 * 2026-12-17: The quieter set's styles map onto the existing vocabulary rather than joining it: its leading style becomes tertiary, its inverted style becomes outline-inverted, and its destructive style becomes danger. The designer chose this over keeping a parallel quiet style for each colour, which would have left the list twice as long with half of it variations of the other half. The merged list is six styles, not seven.
 * 2026-12-17: Mapping has visual consequences the design has to absorb: the quiet leading style's hover becomes a pale wash instead of a solid fill, and the quiet inverted style gains its outline at rest.
