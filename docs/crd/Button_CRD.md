@@ -16,8 +16,8 @@ figma: https://www.figma.com/design/qVJqgeYBPUG9eGDASGeV7D/Core-Components?node-
 docs_site:
 related_crds:
   dependency: []
-  precedent: [action-button]
-last_updated: 2026-12-17
+  precedent: [action-button, input-field]
+last_updated: 2026-12-21
 ---
 
 # CRD: Button
