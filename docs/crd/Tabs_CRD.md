@@ -1,7 +1,7 @@
 ---
 id: tabs
 name: Tabs
-version: 0.1.0
+version: 0.1.1
 format: 2
 lifecycle: active
 tier: core
@@ -17,7 +17,7 @@ docs_site:
 related_crds:
   dependency: []
   precedent: [button, checkbox]
-last_updated: 2026-12-20
+last_updated: 2026-12-22
 ---
 
 # CRD: Tabs
@@ -147,7 +147,6 @@ from a row of labelled tabs that stays in place.
 | Question | Owner | By | Status |
 |---|---|---|---|
 | Does this Tabs replace the ERP Components Tab, as Checkbox replaced the ERP checkbox? | Designer | Before dev | open |
-| Disabled tabs keep a striped image fill, which no token can bind and no re-theme can follow. Button and Checkbox moved to a flat disabled fill. Does Tabs follow them? | MMDS design team | Before design specs close | open |
 | The new sets on the Tabs page follow this contract; the existing TabHeader and _TabItem stay until they are replaced. When are they replaced? | Designer | Before the library is published | open |
 | Button names its pressed state "active"; this CRD (S4) and the new set call it "pressed". Which name does MMDS use? | Designer | Before design specs close | open |
 | The line under unselected tabs has no width token; the only matching token is the selection line's. Which token should it bind? | Designer | Before design specs close | open |
@@ -184,7 +183,7 @@ from a row of labelled tabs that stays in place.
 * 2026-12-20: Focus is a keyboard-only ring on its own axis (S6), following Button and Checkbox.
 * 2026-12-20: Tabs has a pressed state (S4), unlike Checkbox, so the tab responds the moment it's touched, before its content changes.
 * 2026-12-20: Disabled tabs stay focusable (A8), following Checkbox.
-* 2026-12-20: Disabled tabs keep the striped fill for now, unlike Button and Checkbox, until the team answers the open question.
+* 2026-12-22: Disabled tabs use a flat fill, not the striped image, so the fill binds a token and follows a re-theme. Lukas Christian Kühne's call.
 * 2026-12-20: Automatic selection is the default in panel mode (B1), as the WAI-ARIA Authoring Practices recommend; manual is for panels that load slowly.
 * 2026-12-20: The focus ring is drawn inside the tab's edges, so the scrolling bar can't clip it.
 * 2026-12-20: The status icon is the Indicator component's indicator type, as in the existing set.
