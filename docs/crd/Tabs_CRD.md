@@ -183,7 +183,7 @@ from a row of labelled tabs that stays in place.
 * 2026-12-20: Focus is a keyboard-only ring on its own axis (S6), following Button and Checkbox.
 * 2026-12-20: Tabs has a pressed state (S4), unlike Checkbox, so the tab responds the moment it's touched, before its content changes.
 * 2026-12-20: Disabled tabs stay focusable (A8), following Checkbox.
-* 2026-12-22: Disabled tabs use a flat fill, not the striped image, so the fill binds a token and follows a re-theme. Lukas Christian Kühne's call.
+* 2026-12-22: Disabled tabs use a flat fill, not the striped image, so the fill binds a token and follows a re-theme.
 * 2026-12-22: Unselected tabs draw the same line as the bar, at the same width, so the bar shows one continuous line instead of a thicker one under the tabs.
 * 2026-12-22: Tab backgrounds and the unselected label's hover and pressed colours follow Button's tertiary style, so tabs share Button's interaction colours and hover and pressed look different.
 * 2026-12-22: Every label is dark at rest, so the selection line is the only accent on the bar.
