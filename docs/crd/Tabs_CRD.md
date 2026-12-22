@@ -141,6 +141,7 @@ from a row of labelled tabs that stays in place.
 * Announcing badge, dot or status icon changes: busy counts would interrupt users.
 * Disabled tabs skipped by the keyboard: screen reader users would never learn the tab exists.
 * Tabs with an icon and no label: no evidenced need.
+* Blue labels on unselected tabs at rest: too many colours on the bar.
 
 ## Open questions
 
@@ -184,6 +185,9 @@ from a row of labelled tabs that stays in place.
 * 2026-12-20: Disabled tabs stay focusable (A8), following Checkbox.
 * 2026-12-22: Disabled tabs use a flat fill, not the striped image, so the fill binds a token and follows a re-theme. Lukas Christian Kühne's call.
 * 2026-12-22: Unselected tabs draw the same line as the bar, at the same width, so the bar shows one continuous line instead of a thicker one under the tabs.
+* 2026-12-22: Tab backgrounds and the unselected label's hover and pressed colours follow Button's tertiary style, so tabs share Button's interaction colours and hover and pressed look different.
+* 2026-12-22: Every label is dark at rest, so the selection line is the only accent on the bar.
+* 2026-12-22: The selection line at rest takes the resting colour, not the pressed one, so rest and pressed look different.
 * 2026-12-20: Automatic selection is the default in panel mode (B1), as the WAI-ARIA Authoring Practices recommend; manual is for panels that load slowly.
 * 2026-12-20: The focus ring is drawn inside the tab's edges, so the scrolling bar can't clip it.
 * 2026-12-20: The status icon is the Indicator component's indicator type, as in the existing set.
