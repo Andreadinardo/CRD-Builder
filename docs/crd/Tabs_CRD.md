@@ -17,7 +17,7 @@ docs_site:
 related_crds:
   dependency: []
   precedent: [button, checkbox]
-last_updated: 2026-12-22
+last_updated: 2026-12-23
 ---
 
 # CRD: Tabs
@@ -147,7 +147,6 @@ from a row of labelled tabs that stays in place.
 
 | Question | Owner | By | Status |
 |---|---|---|---|
-| Does this Tabs replace the ERP Components Tab, as Checkbox replaced the ERP checkbox? | Designer | Before dev | open |
 | The new sets on the Tabs page follow this contract; the existing TabHeader and _TabItem stay until they are replaced. When are they replaced? | Designer | Before the library is published | open |
 
 ## Notes
@@ -193,6 +192,7 @@ from a row of labelled tabs that stays in place.
 * 2026-12-20: The focus ring is drawn inside the tab's edges, so the scrolling bar can't clip it.
 * 2026-12-20: The status icon is the Indicator component's indicator type, as in the existing set.
 * 2026-12-20: The height property is Density, default or condensed, on both the bar and the tab (F9), because an axis can take a third value later without a rename. Condensed is for dense screens, such as cards, side panels and back-office tables.
+* 2026-12-23: This Tabs replaces the ERP Components Tab and Three Tab component, so the marketplace and ERP use one component.
 
 ---
 
