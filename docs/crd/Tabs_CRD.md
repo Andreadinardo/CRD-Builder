@@ -142,6 +142,7 @@ from a row of labelled tabs that stays in place.
 * Disabled tabs skipped by the keyboard: screen reader users would never learn the tab exists.
 * Tabs with an icon and no label: no evidenced need.
 * Blue labels on unselected tabs at rest: too many colours on the bar.
+* A blue line on unselected tabs on hover: the tab looks almost selected.
 
 ## Open questions
 
@@ -183,8 +184,9 @@ from a row of labelled tabs that stays in place.
 * 2026-12-20: Tabs has an active state (S4), unlike Checkbox, so the tab responds the moment it's touched, before its content changes.
 * 2026-12-20: Disabled tabs stay focusable (A8), following Checkbox.
 * 2026-12-22: Disabled tabs use a flat fill, not the striped image, so the fill binds a token and follows a re-theme.
-* 2026-12-22: Unselected tabs draw the same line as the bar, at the same width, so the bar shows one continuous line instead of a thicker one under the tabs.
+* 2026-12-22: Unselected tabs at rest draw the same line as the bar, at the same width, so the bar shows one continuous line instead of a thicker one under the tabs.
 * 2026-12-22: The bar line is 1px and the selection line 2px, so the selected tab stands out by weight as well as colour.
+* 2026-12-23: On hover and while pressed, an unselected tab's line turns 2px and darker grey, so it shows where the selection would land without looking selected. It stays the same while pressed so it doesn't jump.
 * 2026-12-22: The pointer-down state is called active, as in Button, so both components use the same name.
 * 2026-12-22: Tab backgrounds and the unselected label's hover and active colours follow Button's tertiary style, so tabs share Button's interaction colours and hover and active look different.
 * 2026-12-22: Every label is dark at rest, so the selection line is the only accent on the bar.
