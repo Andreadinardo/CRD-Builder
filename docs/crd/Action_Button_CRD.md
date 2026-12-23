@@ -1,7 +1,7 @@
 ---
 id: action-button
 name: Action Button
-version: 0.1.5
+version: 0.1.6
 format: 2
 lifecycle: active
 tier: core
@@ -12,12 +12,12 @@ status:
   design_specs: in_progress
   implementation: not_started
   docs_guidance: in_progress
-figma: https://www.figma.com/design/qVJqgeYBPUG9eGDASGeV7D/Core-Components?node-id=34997-181
+figma: https://www.figma.com/design/qVJqgeYBPUG9eGDASGeV7D/branch/TvF6Lsf3yQodO5Kulvmrbv/Core-Components?node-id=35056-5673
 docs_site:
 related_crds:
   dependency: []
   precedent: [button]
-last_updated: 2026-12-21
+last_updated: 2026-12-23
 ---
 
 # CRD: Action Button
@@ -62,7 +62,8 @@ no room for one.
 * F6: The container is square.
 * F7: The container keeps its size when the icon is swapped.
 * F8: The consumer can hide the focus ring when a parent provides a replacement focus indicator.
-* F9: At every size, the regular shape supports primary, secondary, tertiary, danger, outline and outline-inverted; the pill shape supports tertiary, outline-inverted and danger-subtle.
+* F9: Every style is available in both shapes, at every size and in every state.
+* F10: Shape changes the corners of the container and the focus ring, and nothing else.
 
 ## States
 
@@ -108,7 +109,7 @@ no room for one.
 
 ## Ruled out
 
-* Separate contracts for regular and pill shapes: both share one Action Button contract; Figma splits supported shape/style pairs only to stay within its variant cap.
+* A separate component or Figma set per shape or style: shape changes only the corners (F10), and split sets let their styles and sizes drift apart.
 * A surface axis separating a filled treatment from a bare one: the styles already carry that difference, so an axis would duplicate them.
 * A quiet counterpart for every style: the list would double, and every component after this one would inherit a vocabulary where half the entries are variations of the other half.
 * A label: an action button with a label is a Button.
@@ -129,18 +130,23 @@ no room for one.
 
 ## Properties in Figma
 
-Nine component sets encode the supported shape/style pairs. Each set exposes:
-
 | Property | Type | Default | Options | Description |
 |---|---|---|---|---|
 | icon | instance swap | Plus | Ohmnicons components | F4, F7 |
 | loadingIcon | instance swap | Spinner | Spinner component | B5 |
 | Show focus ring | boolean | true | | F8 |
+| shape | variant | regular | regular, pill | F1, F10 |
+| style | variant | primary | primary, secondary, tertiary, danger, danger-subtle, outline, outline-inverted | F2 |
 | size | variant | extra-large | extra-large, large, medium, small | F3 |
 | state | variant | default | default, hover, focus-visible, active, disabled, waiting | S1–S6, S9, S10 |
 
 ## Design decisions
 
+* 2026-12-23: One Figma set holds every shape, style, state and size (F9). This reverses the split into nine sets, which rested on a variant cap that does not apply: Button already holds 252 variants in one set.
+* 2026-12-23: Where the two source sets disagreed, both shapes follow Button's treatment of that style (F10), so tertiary and outline-inverted read the same across the two components.
+* 2026-12-23: Both shapes use the regular shape's icon sizes (F10). The pill's larger icons at two sizes were dropped.
+* 2026-12-23: Danger-subtle keeps its resting surface while waiting, as every other style does. Its source set showed a faded fill instead.
+* 2026-12-23: Disabled action buttons bind the shared disabled background token, as Button does. They previously carried a pattern fill, which no token can describe.
 * 2026-12-21: The merged set uses Icon Button's four-step size ladder and defaults to its largest size (F3), preserving both source sets' default dimensions and avoiding different dimensions sharing a name.
 * 2026-12-21: Both destructive treatments remain available (F2), preserving the filled and quiet use cases in the source sets.
 * 2026-12-21: Both source sets include the waiting state (S6), so the merged component keeps it.
@@ -151,7 +157,6 @@ Nine component sets encode the supported shape/style pairs. Each set exposes:
 * 2026-12-17: The merged component has no axis for a filled or bare treatment. Both sets already vary that by style: the one with no fill at rest and a fill from hover onwards exists in each of them under a different style name.
 * 2026-12-17: The merged component keeps the name Action Button, so the statements in the Amount Picker CRD that name it stay correct.
 * 2026-12-17: A focus-visible state is added (S3, S9). Neither set had one, and the only consumer worked around it by drawing its own ring.
-* 2026-12-21: Regular keeps the six Action Button styles; pill maps Icon Button primary, inverted and danger to tertiary, outline-inverted and danger-subtle. This avoids inventing treatments and keeps each set within Figma's 30-variant cap.
 * 2026-12-17: The loading part is called the spinner across the button family, matching the component it instances and the Button CRD.
 
 ---
