@@ -147,6 +147,7 @@ from a row of labelled tabs that stays in place.
 
 | Question | Owner | By | Status |
 |---|---|---|---|
+| When is the ERP Components Tab deprecated in favour of this one? | ERP Components library owner | When Tabs ships | open |
 | The new sets on the Tabs page follow this contract; the existing TabHeader and _TabItem stay until they are replaced. When are they replaced? | Designer | Before the library is published | open |
 
 ## Notes
