@@ -84,7 +84,7 @@ from a row of labelled tabs that stays in place.
 * S1: A tab is selected or unselected, and every state below applies to both.
 * S2: Default: at rest.
 * S3: Hover: the pointer is over the tab. A selected tab's hover looks different from an unselected tab's.
-* S4: Pressed: the pointer is down on the tab.
+* S4: Active: the pointer is down on the tab.
 * S5: Disabled: the tab can't be selected.
 * S6: Focus-visible: keyboard focus shows the focus ring. It combines with selected and with every state above.
 
@@ -135,7 +135,7 @@ from a row of labelled tabs that stays in place.
 * Scroll arrows or a "More" menu for overflow: sideways scrolling works on touch and adds no controls.
 * Truncating labels: it hides what the tab holds, and the bar scrolls instead.
 * Wrapping labels: it breaks the bar's single height.
-* "Active" as the name for selected: it means pressed in code.
+* "Active" as the name for selected: active is the pointer-down state (S4).
 * Focus shown as an underline: it is confused with the selection line, and a selected tab would need a third look.
 * Arrow keys between tabs in link mode: unexpected on links.
 * Announcing badge, dot or status icon changes: busy counts would interrupt users.
@@ -149,7 +149,6 @@ from a row of labelled tabs that stays in place.
 |---|---|---|---|
 | Does this Tabs replace the ERP Components Tab, as Checkbox replaced the ERP checkbox? | Designer | Before dev | open |
 | The new sets on the Tabs page follow this contract; the existing TabHeader and _TabItem stay until they are replaced. When are they replaced? | Designer | Before the library is published | open |
-| Button names its pressed state "active"; this CRD (S4) and the new set call it "pressed". Which name does MMDS use? | Designer | Before design specs close | open |
 
 ## Notes
 
@@ -162,7 +161,7 @@ from a row of labelled tabs that stays in place.
 | Property | Type | Default | Options | Description |
 |---|---|---|---|---|
 | Tab: `selected` | Variant | false | true, false | |
-| Tab: `state` | Variant | default | default, hover, pressed, disabled | Disabled has no selected variant (F15) |
+| Tab: `state` | Variant | default | default, hover, active, disabled | Disabled has no selected variant (F15) |
 | Tab: `focus-visible` | Variant | false | false, true | |
 | Tab: `density` | Variant | default | default, condensed | Set the same on the bar and every tab (F9) |
 | Tab: `label` | Text | Label | | |
@@ -181,13 +180,15 @@ from a row of labelled tabs that stays in place.
 * 2026-12-20: SegmentedControl picks a value or view for content that stays put; Tabs swaps sections or pages. This is the line Carbon draws between its content switcher and tabs.
 * 2026-12-20: The selected state is its own axis and the states use Button's names (S1), so Tabs, Button and Checkbox share one vocabulary.
 * 2026-12-20: Focus is a keyboard-only ring on its own axis (S6), following Button and Checkbox.
-* 2026-12-20: Tabs has a pressed state (S4), unlike Checkbox, so the tab responds the moment it's touched, before its content changes.
+* 2026-12-20: Tabs has an active state (S4), unlike Checkbox, so the tab responds the moment it's touched, before its content changes.
 * 2026-12-20: Disabled tabs stay focusable (A8), following Checkbox.
 * 2026-12-22: Disabled tabs use a flat fill, not the striped image, so the fill binds a token and follows a re-theme.
 * 2026-12-22: Unselected tabs draw the same line as the bar, at the same width, so the bar shows one continuous line instead of a thicker one under the tabs.
-* 2026-12-22: Tab backgrounds and the unselected label's hover and pressed colours follow Button's tertiary style, so tabs share Button's interaction colours and hover and pressed look different.
+* 2026-12-22: The bar line is 1px and the selection line 2px, so the selected tab stands out by weight as well as colour.
+* 2026-12-22: The pointer-down state is called active, as in Button, so both components use the same name.
+* 2026-12-22: Tab backgrounds and the unselected label's hover and active colours follow Button's tertiary style, so tabs share Button's interaction colours and hover and active look different.
 * 2026-12-22: Every label is dark at rest, so the selection line is the only accent on the bar.
-* 2026-12-22: The selection line at rest takes the resting colour, not the pressed one, so rest and pressed look different.
+* 2026-12-22: The selection line at rest takes the resting colour, not the active one, so rest and active look different.
 * 2026-12-20: Automatic selection is the default in panel mode (B1), as the WAI-ARIA Authoring Practices recommend; manual is for panels that load slowly.
 * 2026-12-20: The focus ring is drawn inside the tab's edges, so the scrolling bar can't clip it.
 * 2026-12-20: The status icon is the Indicator component's indicator type, as in the existing set.
