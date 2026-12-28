@@ -184,7 +184,6 @@ from a row of labelled tabs that stays in place.
 * 2026-12-20: Focus is a keyboard-only ring on its own axis (S6), following Button and Checkbox.
 * 2026-12-20: Tabs has an active state (S4), unlike Checkbox, so the tab responds the moment it's touched, before its content changes.
 * 2026-12-20: Disabled tabs stay focusable (A8), following Checkbox.
-* 2026-12-22: Disabled tabs use a flat fill, not the striped image, so the fill binds a token and follows a re-theme.
 * 2026-12-22: Unselected tabs at rest draw the same line as the bar, at the same width, so the bar shows one continuous line instead of a thicker one under the tabs.
 * 2026-12-22: The bar line is 1px and the selection line 2px, so the selected tab stands out by weight as well as colour.
 * 2026-12-23: On hover and while pressed, an unselected tab's line turns 2px and darker grey, so it shows where the selection would land without looking selected. It stays the same while pressed so it doesn't jump.
@@ -197,6 +196,7 @@ from a row of labelled tabs that stays in place.
 * 2026-12-20: The status icon is the Indicator component's indicator type, as in the existing set.
 * 2026-12-20: The height property is Density, default or condensed, on both the bar and the tab (F9), because an axis can take a third value later without a rename. Condensed is for dense screens, such as cards, side panels and back-office tables.
 * 2026-12-23: This Tabs replaces the ERP Components Tab and Three Tab component, so the marketplace and ERP use one component.
+* 2026-12-28: Disabled tabs have no background, only a grey label, unlike Button's tertiary disabled state, because a grey background made a disabled tab the heaviest thing in the bar.
 * 2026-12-28: Badges use the Small size (I1), so a tab with a badge is as tall as the others and the bar's line stays straight.
 * 2026-12-28: The sets are named 💻 📱 Tabs and _Tab, matching the file's other components rather than the kit's naming convention. The page's 🖍️ marks Tabs as in progress.
 
