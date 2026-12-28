@@ -143,6 +143,7 @@ from a row of labelled tabs that stays in place.
 * Tabs with an icon and no label: no evidenced need.
 * Blue labels on unselected tabs at rest: too many colours on the bar.
 * A blue line on unselected tabs on hover: the tab looks almost selected.
+* Rounded ends on the selection line and dividers: at 1px and 2px the rounding barely shows, and the selection line would need its own layer.
 
 ## Open questions
 
