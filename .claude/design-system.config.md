@@ -193,9 +193,9 @@ person, then apply. They never auto-apply and never invent one.
 |---|---|---|
 | `page_layout` | team | `kit` \| `team`. `team` = the conventions below describe the team's own layout, recorded at setup; `reference_page` is the source of truth |
 | `reference_page` | `↳ Input`, the Input Field page | The page whose layout every new component page copies. Under `kit`, the most recent page carrying the ready-for-dev symbol |
-| `set_name` | `{category}/{name}` | Lowercase kebab-case |
-| `wip_set_name` | `{category}/wip/.{name}` | A leading dot keeps it out of library publishing |
-| `page_name` | `❖  {Name} - {symbols}` | |
+| `set_name` | `{platforms} {Name}` | PascalCase. Platforms: 💻 desktop, 📱 mobile, both where it runs on both. Group parts with ` / `. Hidden parts start with `_`, as in `_Tab` |
+| `wip_set_name` | — | Sets take their final name from the start. The page's 🖍️ marks work in progress |
+| `page_name` | `      ↳ {Name} - {symbols}` | Six leading spaces, as on the other pages. Add the dash only when a symbol applies |
 | `wip_pages` | — | Pages where unfinished work lives. None in the starter: work happens on the component's own page |
 | `page_template` | ❖ Your first component | The designer duplicates it, renames it for their component and sketches their concept in its sketch area. The copy, under the Components header, becomes the component page |
 | `protected_pages` | Cover, Read me, Foundations, Icons, Doc utilities, ❖ Your first component | Pages skills never touch, e.g. foundations or utilities |
